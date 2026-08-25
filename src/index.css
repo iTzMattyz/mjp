@@ -2,92 +2,486 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  :root {
+    --void: #050310;
+    --neon-magenta: #ff2e97;
+    --neon-cyan: #00e5ff;
+    --bracket: rgba(0, 229, 255, 0.55);
+
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.65;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Keep anchored sections clear of the fixed navbar. */
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: var(--void);
+    color: #c7c1e2;
+  }
+
+  /* One visible focus treatment for every interactive element. */
+  :focus-visible {
+    outline: 2px solid var(--neon-cyan);
+    outline-offset: 3px;
+    border-radius: 0;
+  }
+
+  ::selection {
+    background: rgba(255, 46, 151, 0.35);
+    color: #fff;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Chakra Petch', Impact, system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-content px-5 sm:px-8;
+  }
+
+  /* ── Surfaces ──────────────────────────────────────────────────────────
+     Everything is a sharp-cornered panel. Rounded corners are the single
+     fastest way to make an 80s interface look like 2024.                   */
+  .panel {
+    @apply relative border border-white/10 bg-void-900/70 backdrop-blur-sm;
+  }
+
+  .panel-hover {
+    @apply transition-[transform,border-color,background-color,box-shadow] duration-300 ease-expo;
+    @apply hover:-translate-y-1 hover:border-neon-cyan/[0.45] hover:bg-void-850/80;
+    @apply hover:shadow-[0_0_0_1px_rgba(0,229,255,0.25),0_18px_50px_-24px_rgba(255,46,151,0.7)];
+  }
+
+  /* Header strip for a panel, like a window title bar on a workstation. */
+  .panel-bar {
+    @apply flex items-center justify-between gap-3 border-b border-white/10 bg-white/[0.03]
+           px-4 py-2 font-mono text-[0.65rem] uppercase tracking-[0.22em] text-haze-300;
+  }
+
+  /* ── Type ─────────────────────────────────────────────────────────────── */
+  .readout {
+    @apply font-mono text-[0.7rem] uppercase tracking-[0.2em] text-haze-400;
+  }
+
+  .chip {
+    @apply border border-white/[0.12] bg-white/[0.04] px-2.5 py-1 font-mono text-[0.68rem]
+           uppercase tracking-[0.12em] text-haze-200;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase
+           tracking-[0.32em] text-neon-magenta;
+  }
+
+  .eyebrow::before {
+    content: '[';
+    @apply text-neon-cyan;
+  }
+
+  .eyebrow::after {
+    content: ']';
+    @apply text-neon-cyan;
+  }
+
+  /* Chromatic aberration instead of a blur glow: reads as a misconverged
+     CRT gun, and keeps the letterforms crisp enough to actually read. */
+  .aberrate {
+    text-shadow:
+      -2px 0 rgba(255, 46, 151, 0.55),
+      2px 0 rgba(0, 229, 255, 0.45);
+  }
+
+  .chrome-text {
+    background-image: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #ede9fa 30%,
+      #9990be 49%,
+      #ffffff 53%,
+      #00e5ff 76%,
+      #ff2e97 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ── Controls ─────────────────────────────────────────────────────────
+     Hard offset shadow, not a soft halo — a screen-printed arcade bezel.  */
+  .btn-neon {
+    @apply inline-flex items-center justify-center gap-2 border border-neon-magenta bg-neon-magenta
+           px-6 py-3 font-mono text-sm font-bold uppercase tracking-[0.16em] text-void-950
+           shadow-[4px_4px_0_0_theme(colors.neon.cyan)] transition-all duration-200 ease-expo
+           hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-neon-pink
+           hover:shadow-[2px_2px_0_0_theme(colors.neon.cyan)]
+           active:translate-x-[4px] active:translate-y-[4px] active:shadow-none
+           disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 border border-neon-cyan/[0.45] bg-transparent
+           px-6 py-3 font-mono text-sm font-bold uppercase tracking-[0.16em] text-neon-cyan
+           transition-all duration-200 ease-expo hover:bg-neon-cyan/10
+           hover:shadow-[0_0_20px_-4px_rgba(0,229,255,0.6)];
+  }
+
+  .field {
+    @apply w-full border border-white/[0.12] bg-void-950/70 px-4 py-3 font-mono text-sm text-haze-100
+           placeholder:text-haze-400/70 transition-colors duration-200
+           focus:border-neon-cyan/70 focus:outline-none focus:ring-1 focus:ring-neon-cyan/50;
+  }
 }
 
-body {
-  background: linear-gradient(
-    135deg,
-    #0f0c29,  /* Blu molto scuro */
-    #1a3a5f,  /* Blu profondo */
-    #005f73,  /* Blu-verde scuro */
-    #0a9396,  /* Verde acqua scuro */
-    #007373,  /* Verde acqua chiaro */
-    #1a3a5f,  /* Verde pastello */
-    #0f0c29   /* Verde molto chiaro */
+/* ── Corner brackets ───────────────────────────────────────────────────────
+   Two pseudo-elements draw an opposing pair of L-shaped corners. Cheaper
+   than a clipped border and it survives any panel size.                     */
+.bracket::before,
+.bracket::after {
+  content: '';
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+  transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bracket::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--bracket);
+  border-left: 2px solid var(--bracket);
+}
+
+.bracket::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid var(--bracket);
+  border-bottom: 2px solid var(--bracket);
+}
+
+.bracket-magenta {
+  --bracket: rgba(255, 46, 151, 0.6);
+}
+
+/* Status LED. */
+.led {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--led-color, #3dff88);
+  box-shadow: 0 0 8px var(--led-color, #3dff88);
+}
+
+/* ── CRT overlay ───────────────────────────────────────────────────────────
+   One fixed, non-interactive layer over the entire page: scanlines, a slow
+   mains flicker, a drifting tracking band and a tube vignette.              */
+.crt {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.crt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.5) 0 1px,
+    transparent 1px 3px
   );
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
+  opacity: 0.3;
+  animation: flicker 4.5s steps(1) infinite;
 }
 
-.bg-grid-pattern {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-size: 20px 20px;
+.crt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 118% 104% at 50% 50%,
+    transparent 40%,
+    rgba(5, 3, 16, 0.62) 100%
+  );
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+.crt-band {
+  position: absolute;
+  inset-inline: 0;
+  height: 9rem;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 229, 255, 0.045),
+    rgba(255, 46, 151, 0.05),
+    transparent
+  );
+  animation: tracking 9s linear infinite;
+}
+
+/* ── Backdrop ──────────────────────────────────────────────────────────────
+   Two slow-drifting neon blobs sitting behind every section.                */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(155, 77, 255, 0.16), transparent 70%),
+    linear-gradient(180deg, #0a0616 0%, #050310 60%);
+}
+
+.aurora::before,
+.aurora::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(100px);
+}
+
+.aurora::before {
+  top: -20%;
+  left: -14%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(255, 46, 151, 0.3), transparent 68%);
+  animation: drift 24s ease-in-out infinite;
+}
+
+.aurora::after {
+  right: -18%;
+  bottom: -26%;
+  width: 66vw;
+  height: 66vw;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.2), transparent 70%);
+  animation: driftAlt 30s ease-in-out infinite;
+}
+
+/* Perspective wireframe used as texture behind the hero. */
+.grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 46, 151, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: gridCreep 14s linear infinite;
+  mask-image: radial-gradient(ellipse 78% 62% at 50% 40%, #000 25%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 62% at 50% 40%, #000 25%, transparent 100%);
+}
+
+/* ── Footer horizon ────────────────────────────────────────────────────────
+   The one outrun grid on the whole site. Used once so it still lands.       */
+.grid-floor {
+  position: absolute;
+  bottom: 0;
+  left: -25%;
+  width: 150%;
+  height: 22rem;
+  background-image:
+    linear-gradient(to bottom, rgba(255, 46, 151, 0.55) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 229, 255, 0.32) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: perspective(300px) rotateX(74deg);
+  transform-origin: bottom center;
+  mask-image: linear-gradient(to bottom, transparent 8%, #000 55%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 8%, #000 55%);
+  animation: gridRun 2.4s linear infinite;
+}
+
+/* ── Hero status readout ───────────────────────────────────────────────────
+   Pure CSS typewriter: the line clips itself open in character steps.       */
+.type-line {
+  clip-path: inset(0 100% 0 0);
+  white-space: nowrap;
+  animation: type 1.1s steps(36, end) forwards;
+  animation-delay: var(--type-delay, 0ms);
+}
+
+.caret::after {
+  content: '_';
+  @apply text-neon-phosphor;
+  animation: blink 1.1s steps(1) infinite;
+}
+
+/* Scanline that sweeps a project card while it is hovered or focused. */
+.sweep-host .sweep-line {
+  opacity: 0;
+}
+
+.sweep-host:hover .sweep-line,
+.sweep-host:focus-visible .sweep-line {
+  opacity: 1;
+  animation: sweep 1.4s linear infinite;
+}
+
+/* ── Scroll reveal ────────────────────────────────────────────────────────
+   Elements opt in with data-reveal; useScrollReveal adds .is-visible via one
+   shared IntersectionObserver. --reveal-delay staggers siblings.            */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* ── Name glitch ───────────────────────────────────────────────────────────
+   Two coloured copies of the text sit on top of the original and, once per
+   cycle, tear into offset horizontal bands. Hidden the rest of the time via
+   clip-path, so the name is a clean chrome wordmark ~92% of the run.        */
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* chrome-text makes the host transparent; these layers need real colour. */
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  clip-path: inset(100% 0 0 0);
+}
+
+.glitch::before {
+  color: #ff2e97;
+  text-shadow: 2px 0 rgba(255, 46, 151, 0.8);
+  animation: glitch-a 5.2s steps(1) infinite;
+}
+
+.glitch::after {
+  color: #00e5ff;
+  text-shadow: -2px 0 rgba(0, 229, 255, 0.8);
+  animation: glitch-b 5.2s steps(1) infinite;
+}
+
+@keyframes glitch-a {
+  0%, 90%, 100% { clip-path: inset(100% 0 0 0); transform: none; }
+  91% { clip-path: inset(10% 0 70% 0); transform: translate3d(-5px, 0, 0); }
+  93% { clip-path: inset(46% 0 36% 0); transform: translate3d(6px, 0, 0); }
+  95% { clip-path: inset(74% 0 10% 0); transform: translate3d(-3px, 0, 0); }
+  97% { clip-path: inset(24% 0 58% 0); transform: translate3d(4px, 0, 0); }
+  98% { clip-path: inset(100% 0 0 0); }
+}
+
+@keyframes glitch-b {
+  0%, 90%, 100% { clip-path: inset(100% 0 0 0); transform: none; }
+  91% { clip-path: inset(58% 0 22% 0); transform: translate3d(5px, 0, 0); }
+  93% { clip-path: inset(18% 0 64% 0); transform: translate3d(-6px, 0, 0); }
+  95% { clip-path: inset(38% 0 44% 0); transform: translate3d(4px, 0, 0); }
+  97% { clip-path: inset(80% 0 6% 0); transform: translate3d(-4px, 0, 0); }
+  98% { clip-path: inset(100% 0 0 0); }
+}
+
+/* ── CRT static ────────────────────────────────────────────────────────────
+   feTurbulence grain, jittered in steps. Inset is negative so the jump never
+   exposes an edge. Opacity stays low: texture, not fog.                     */
+.crt-noise {
+  position: absolute;
+  inset: -80px;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: noise 0.55s steps(5) infinite;
+}
+
+@keyframes noise {
+  0%   { transform: translate3d(0, 0, 0); }
+  20%  { transform: translate3d(-32px, 18px, 0); }
+  40%  { transform: translate3d(24px, -26px, 0); }
+  60%  { transform: translate3d(-18px, -14px, 0); }
+  80%  { transform: translate3d(30px, 22px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* Hero wireframe creeps upward — one cell per cycle, so it loops seamlessly. */
+@keyframes gridCreep {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 0 -56px, 0 -56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  to {
+
+  [data-reveal] {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+    transition: none;
   }
-}
 
-.animate-fade-in {
-  animation: fadeIn 0.6s ease-out forwards;
-}
-
-.animate-fade-in-delay-1 {
-  opacity: 0;
-  animation: fadeIn 0.6s ease-out 0.2s forwards;
-}
-
-.animate-fade-in-delay-2 {
-  opacity: 0;
-  animation: fadeIn 0.6s ease-out 0.4s forwards;
-}
-
-.animate-fade-in-delay-3 {
-  opacity: 0;
-  animation: fadeIn 0.6s ease-out 0.6s forwards;
-}
-
-@keyframes scrollDown {
-  0%, 100% {
-    transform: translateY(0);
+  /* The status line must still be readable with the typewriter switched off. */
+  .type-line {
+    clip-path: none;
+    animation: none;
   }
-  50% {
-    transform: translateY(6px);
+
+  .crt::before {
+    animation: none;
+    opacity: 0.22;
   }
-}
 
-.animate-scroll-down {
-  animation: scrollDown 1.5s ease-in-out infinite;
-}
+  .crt-band,
+  .crt-noise {
+    display: none;
+  }
 
-/* Remove individual section background styles to ensure continuity */
-.section {
-  background: transparent;
-}
+  .glitch::before,
+  .glitch::after {
+    display: none;
+  }
 
-@media (max-width: 600px) {
-  .mobile-shift {
-    bottom: -1rem; /* 50px */
+  /* Decorative motion off. The submit spinner keeps animating: it is
+     feedback, not decoration. */
+  .aurora::before,
+  .aurora::after,
+  .grid-floor,
+  .grid-overlay,
+  .caret::after,
+  .sweep-host:hover .sweep-line,
+  .animate-marquee,
+  .animate-pulse-ring,
+  .animate-bounce {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }

@@ -1,144 +1,172 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { useActiveSection } from '../hooks/useActiveSection';
+import { useLang, type Lang } from '../i18n';
 
-interface NavbarProps {
-  scrollToContact: () => void;
-  heroNameRef: HTMLElement | null;
-}
+const LINK_IDS = ['skills', 'projects', 'ai', 'hardware', 'education'] as const;
+const LANGS: Lang[] = ['it', 'en'];
 
-const Navbar: React.FC<NavbarProps> = ({ scrollToContact, heroNameRef }) => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [showName, setShowName] = useState(false);
-
-  useEffect(() => {
-    if (!heroNameRef) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setShowName(!entry.isIntersecting); // Show name in navbar when name is NOT visible
-      },
-      { threshold: 0 }
-    );
-
-    observer.observe(heroNameRef);
-    return () => observer.disconnect();
-  }, [heroNameRef]);
-
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-
-  const handleContactClick = () => {
-    scrollToContact();
-    setIsMenuOpen(false);
-  };
-
-  const scrollToSection = (sectionId: string) => {
-    const section = document.getElementById(sectionId);
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth' });
-      setIsMenuOpen(false);
-    }
-  };
-
-  const nameVisible = showName || isMenuOpen;
+const LangToggle = ({ className = '' }: { className?: string }) => {
+  const { lang, setLang, t } = useLang();
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        nameVisible
-          ? 'bg-gray-900/95 shadow-lg backdrop-blur-sm py-3'
-          : 'bg-transparent py-5'
+    <div
+      role="group"
+      aria-label={t.meta.langAria}
+      className={`flex border border-white/[0.12] ${className}`}
+    >
+      {LANGS.map((code) => (
+        <button
+          key={code}
+          type="button"
+          onClick={() => setLang(code)}
+          aria-pressed={lang === code}
+          className={`px-2.5 py-1 font-mono text-[0.7rem] font-bold uppercase tracking-[0.14em]
+                      transition-colors duration-200 ${
+                        lang === code
+                          ? 'bg-neon-magenta text-void-950'
+                          : 'text-haze-400 hover:text-neon-cyan'
+                      }`}
+        >
+          {code}
+        </button>
+      ))}
+    </div>
+  );
+};
+
+const Navbar = () => {
+  const { t } = useLang();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  const ids = useMemo(() => [...LINK_IDS], []);
+  const active = useActiveSection(ids);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Lock body scroll while the mobile sheet is open.
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen]);
+
+  const close = () => setIsMenuOpen(false);
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-expo ${
+        scrolled || isMenuOpen
+          ? 'border-b border-neon-cyan/20 bg-void-950/[0.85] py-2.5 backdrop-blur-xl'
+          : 'border-b border-transparent py-4'
       }`}
     >
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between md:justify-start md:gap-10">
-          <a
-            href="#"
-            aria-hidden={!nameVisible}
-            className={`font-bold text-xl transition-opacity duration-300 whitespace-nowrap ${
-              nameVisible ? 'opacity-100 text-white' : 'opacity-0 pointer-events-none'
-            }`}
+      <nav className="section-shell flex items-center justify-between gap-4" aria-label={t.meta.navAria}>
+        <a href="#top" className="group flex items-center gap-3">
+          <span
+            className="grid h-9 w-9 shrink-0 place-items-center border border-neon-magenta/60
+                       font-display text-sm font-bold tracking-tight text-neon-magenta
+                       transition-colors duration-300 group-hover:border-neon-cyan/70 group-hover:text-neon-cyan"
           >
-            <span className="text-[#058484]">M</span>attia <span className="text-[#058484]">J</span>orgen <span className="text-[#058484]">P</span>rugnoli
+            MJP
+          </span>
+          <span
+            className={`hidden font-mono text-xs uppercase tracking-[0.24em] text-haze-200 transition-opacity
+                        duration-300 sm:block ${scrolled || isMenuOpen ? 'opacity-100' : 'opacity-70'}`}
+          >
+            Prugnoli
+          </span>
+        </a>
+
+        <div className="hidden items-center gap-1 md:flex">
+          {LINK_IDS.map((id) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={active === id ? 'true' : undefined}
+              className={`relative px-3 py-2 font-mono text-xs font-medium uppercase tracking-[0.16em]
+                          transition-colors duration-200 ${
+                            active === id ? 'text-neon-cyan' : 'text-haze-300 hover:text-haze-100'
+                          }`}
+            >
+              {t.nav[id]}
+              <span
+                className={`absolute inset-x-3 bottom-0.5 h-px origin-left bg-neon-cyan
+                            transition-transform duration-300 ease-expo ${
+                              active === id ? 'scale-x-100' : 'scale-x-0'
+                            }`}
+              />
+            </a>
+          ))}
+
+          <LangToggle className="ml-3" />
+
+          <a
+            href="#contact"
+            className="ml-3 border border-neon-magenta bg-neon-magenta px-4 py-2 font-mono text-xs
+                       font-bold uppercase tracking-[0.16em] text-void-950 transition-colors
+                       duration-200 hover:bg-neon-pink"
+          >
+            {t.nav.cta}
           </a>
+        </div>
 
-          <div className="ml-auto hidden md:flex items-center space-x-8">
-            <button
-              onClick={() => scrollToSection('skills')}
-              className="text-white hover:text-white transition-colors"
-            >
-              Skills
-            </button>
-            <button
-              onClick={() => scrollToSection('ai')}
-              className="text-white hover:text-white transition-colors"
-            >
-              AI & Computer Vision
-            </button>
-            <button
-              onClick={() => scrollToSection('hardware')}
-              className="text-white hover:text-white transition-colors"
-            >
-              Hardware
-            </button>
-            <button
-              onClick={() => scrollToSection('education')}
-              className="text-white hover:text-white transition-colors"
-            >
-              Formazione
-            </button>
-            <button
-              onClick={handleContactClick}
-              className="px-5 py-2 bg-[#058484] hover:bg-[#058484] text-white rounded-lg transition-all duration-300"
-            >
-              Contattami
-            </button>
-          </div>
-
-          <button className="md:hidden text-white" onClick={toggleMenu}>
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        <div className="flex items-center gap-2 md:hidden">
+          <LangToggle />
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((v) => !v)}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+            aria-label={isMenuOpen ? t.nav.close : t.nav.open}
+            className="grid h-10 w-10 place-items-center border border-white/[0.12] bg-white/5 text-haze-100
+                       transition-colors hover:border-neon-cyan/50 hover:text-neon-cyan"
+          >
+            {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
-      </div>
+      </nav>
 
       <div
-        className={`md:hidden bg-gray-900 absolute w-full left-0 transition-all duration-300 ${
-          isMenuOpen ? 'max-h-96 opacity-100 shadow-xl' : 'max-h-0 opacity-0 overflow-hidden'
+        id="mobile-menu"
+        className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-expo md:hidden ${
+          isMenuOpen ? 'max-h-[70vh] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
-        <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
-          <button
-            onClick={() => scrollToSection('skills')}
-            className="text-white hover:text-white py-2 transition-colors"
+        <div className="section-shell flex flex-col gap-1 py-4">
+          {LINK_IDS.map((id) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={close}
+              className={`border-l-2 px-3 py-3 font-mono text-sm uppercase tracking-[0.16em]
+                          transition-colors ${
+                            active === id
+                              ? 'border-neon-cyan bg-neon-cyan/10 text-neon-cyan'
+                              : 'border-transparent text-haze-200 hover:bg-white/5'
+                          }`}
+            >
+              {t.nav[id]}
+            </a>
+          ))}
+          <a
+            href="#contact"
+            onClick={close}
+            className="mt-2 bg-neon-magenta px-4 py-3 text-center font-mono text-sm font-bold
+                       uppercase tracking-[0.16em] text-void-950"
           >
-            Skills
-          </button>
-          <button
-            onClick={() => scrollToSection('ai')}
-            className="text-white hover:text-white py-2 transition-colors"
-          >
-            AI & Computer Vision
-          </button>
-          <button
-            onClick={() => scrollToSection('hardware')}
-            className="text-white hover:text-white py-2 transition-colors"
-          >
-            Hardware
-          </button>
-          <button
-            onClick={() => scrollToSection('education')}
-            className="text-white hover:text-white py-2 transition-colors"
-          >
-            Formazione
-          </button>
-          <button
-            onClick={handleContactClick}
-            className="py-2 px-4 bg-[#058484] hover:bg-[#058484] text-white rounded-lg transition-all duration-300"
-          >
-            Contattami
-          </button>
+            {t.nav.cta}
+          </a>
         </div>
       </div>
-    </nav>
+    </header>
   );
 };
 

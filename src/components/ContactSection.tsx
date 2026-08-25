@@ -1,149 +1,206 @@
-import React, { useState, useRef } from 'react';
-import { Send, User, Mail, MessageSquare } from 'lucide-react';
+import { useState } from 'react';
+import { Github, Linkedin, Loader2, Mail, MapPin, Send } from 'lucide-react';
+import SectionHeading from './SectionHeading';
+import { useLang } from '../i18n';
 
-const ContactSection: React.FC<{contactRef: React.RefObject<HTMLElement>}> = ({ contactRef }) => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
-  });
-  const [formStatus, setFormStatus] = useState<{
-    submitted: boolean;
-    success: boolean;
-    message: string;
-  } | null>(null);
+type Status = { success: boolean; message: string } | null;
+
+const CHANNELS = [
+  {
+    label: 'Email',
+    value: 'mattia.prugnoli@gmail.com',
+    href: 'mailto:mattia.prugnoli@gmail.com',
+    Icon: Mail,
+  },
+  {
+    label: 'LinkedIn',
+    value: 'Mattia Jorgen Prugnoli',
+    href: 'https://www.linkedin.com/in/mattia-jorgen-prugnoli-853169180/',
+    Icon: Linkedin,
+  },
+  {
+    label: 'GitHub',
+    value: 'iTzMattyz',
+    href: 'https://github.com/iTzMattyz',
+    Icon: Github,
+  },
+];
+
+const ContactSection = () => {
+  const { t } = useLang();
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState<Status>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
+
+    setSending(true);
+    setStatus(null);
+
     try {
       const response = await fetch('https://formspree.io/f/manjweea', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(formData),
       });
-  
-      if (response.ok) {
-        setFormStatus({
-          submitted: true,
-          success: true,
-          message: 'Grazie per il tuo messaggio! Ti risponderò al più presto.',
-        });
-        setFormData({ name: '', email: '', message: '' });
-      } else {
-        throw new Error('Errore durante l’invio del messaggio.');
-      }
-    } catch (error) {
-      setFormStatus({
-        submitted: true,
-        success: false,
-        message: 'Si è verificato un errore. Riprova più tardi.',
-      });
+
+      if (!response.ok) throw new Error('Submit failed');
+
+      setStatus({ success: true, message: t.contact.ok });
+      setFormData({ name: '', email: '', message: '' });
+    } catch {
+      setStatus({ success: false, message: t.contact.error });
+    } finally {
+      setSending(false);
     }
   };
 
   return (
-    <section ref={contactRef} id="contact" className="relative min-h-[80vh] lg:min-h-[70vh] -mt-16 flex items-center text-white">
-      <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none"></div>
-      <div className="container mx-auto px-4 py-20 md:py-32 flex flex-col items-center justify-center z-10">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-16">
-          Contattami
-        </h2>
-        <div className="max-w-4xl w-full bg-white/10 backdrop-blur-md rounded-xl shadow-2xl p-8 md:p-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-            <div>
-              <h3 className="text-2xl font-semibold mb-6 text-white-300">Inviami un messaggio</h3>
-              <p className="text-white-300 mb-8">
-              Hai un progetto da realizzare o desideri metterti in contatto? Compila il modulo e ti risponderò il prima possibile.              </p>
-              <div className="space-y-4 mb-8">
-              <div className="flex items-center">
-                <div className="mr-3 bg-pink-100 p-2 rounded-lg text-indigo-700">
-                  <Mail className="h-6 w-6" />
-                </div>
-                <a href="mailto:mattia.prugnoli@gmail.com" className="underline text-white hover:text-pink-400">
-  mattia.prugnoli@gmail.com
-</a>
+    <section id="contact" className="relative scroll-mt-24 py-24 sm:py-32">
+      <div className="section-shell">
+        <SectionHeading
+          eyebrow={t.contact.eyebrow}
+          title={t.contact.title}
+          description={t.contact.description}
+        />
+
+        <div className="panel bracket mt-16 overflow-hidden" data-reveal>
+          <div className="panel-bar">
+            <span>UPLINK · /dev/mjp0</span>
+            <span className="flex items-center gap-2">
+              <span className="led" aria-hidden="true" />
+              <span className="text-neon-phosphor">CARRIER DETECTED</span>
+            </span>
+          </div>
+
+          <div className="grid gap-0 lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="border-b border-white/10 bg-white/[0.02] p-7 sm:p-9 lg:border-b-0 lg:border-r">
+              <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-haze-100">
+                {t.contact.directTitle}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-haze-300">{t.contact.directBlurb}</p>
+
+              <div className="mt-8 space-y-3">
+                {CHANNELS.map(({ label, value, href, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith('http') ? '_blank' : undefined}
+                    rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="group flex items-center gap-4 border border-white/10 bg-white/[0.03] p-4
+                               transition-all duration-300 ease-expo hover:border-neon-cyan/[0.45] hover:bg-white/[0.06]"
+                  >
+                    <span className="grid h-10 w-10 shrink-0 place-items-center border border-neon-magenta/30 bg-neon-magenta/10 text-neon-magenta transition-colors duration-300 group-hover:border-neon-cyan/50 group-hover:text-neon-cyan">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-mono text-[0.6rem] uppercase tracking-[0.2em] text-haze-400">
+                        {label}
+                      </span>
+                      <span className="block truncate font-mono text-sm text-haze-100 group-hover:text-neon-cyan">
+                        {value}
+                      </span>
+                    </span>
+                  </a>
+                ))}
               </div>
-              <div className="flex items-center">
-                <div className="mr-3 bg-pink-100 p-2 rounded-lg text-indigo-700">
-                  <User className="h-6 w-6" />
-                </div>
-                <span>Mattia Jorgen Prugnoli</span>
-              </div>
-              </div>
+
+              <p className="mt-8 flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-haze-400">
+                <MapPin className="h-3.5 w-3.5 text-neon-magenta" aria-hidden="true" />
+                {t.contact.location}
+              </p>
             </div>
-            <form onSubmit={handleSubmit} className="space-y-6">
+
+            <form onSubmit={handleSubmit} className="space-y-5 p-7 sm:p-9">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-white mb-2">Nome e Cognome</label>
-                <div className="relative">
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 bg-gray-900/80 border border-indigo-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  />
-                  <div className="absolute right-3 top-2.5 bg-pink-100 p-1.5 rounded-lg text-indigo-700">
-  <User className="h-5 w-5" />
-</div>
-                </div>
+                <label
+                  htmlFor="name"
+                  className="mb-2 block font-mono text-[0.68rem] uppercase tracking-[0.18em] text-haze-300"
+                >
+                  <span className="text-neon-cyan">&gt;</span> {t.contact.nameLabel}
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  autoComplete="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  placeholder={t.contact.namePlaceholder}
+                  className="field"
+                />
               </div>
+
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-white mb-2">Email</label>
-                <div className="relative">
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 bg-gray-900/80 border border-indigo-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  />
-                  <div className="absolute right-3 top-2.5 bg-pink-100 p-1.5 rounded-lg text-indigo-700">
-  <Mail className="h-5 w-5" />
-</div>
-                </div>
+                <label
+                  htmlFor="email"
+                  className="mb-2 block font-mono text-[0.68rem] uppercase tracking-[0.18em] text-haze-300"
+                >
+                  <span className="text-neon-cyan">&gt;</span> {t.contact.emailLabel}
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autoComplete="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  placeholder={t.contact.emailPlaceholder}
+                  className="field"
+                />
               </div>
+
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-white mb-2">Messaggio</label>
-                <div className="relative">
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={4}
-                    className="w-full px-4 py-3 bg-gray-900/80 border border-indigo-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  ></textarea>
-                  <div className="absolute right-3 top-2.5 bg-pink-100 p-1.5 rounded-lg text-indigo-700">
-  <MessageSquare className="h-5 w-5" />
-</div>
-                </div>
+                <label
+                  htmlFor="message"
+                  className="mb-2 block font-mono text-[0.68rem] uppercase tracking-[0.18em] text-haze-300"
+                >
+                  <span className="text-neon-cyan">&gt;</span> {t.contact.messageLabel}
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={5}
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                  placeholder={t.contact.messagePlaceholder}
+                  className="field resize-y"
+                />
               </div>
-              <button
-                type="submit"
-                className="w-full py-3 bg-[#058484] hover:bg-[#058484] text-white rounded-lg font-semibold transition-all duration-300 shadow-lg"
-              >
-                Invia <Send className="inline ml-2 h-5 w-5" />
+
+              <button type="submit" disabled={sending} className="btn-neon w-full">
+                {sending ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    {t.contact.sending}
+                  </>
+                ) : (
+                  <>
+                    {t.contact.submit}
+                    <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                  </>
+                )}
               </button>
-              {formStatus && formStatus.submitted && (
-                <div className={`mt-4 text-center font-semibold ${formStatus.success ? 'text-green-400' : 'text-red-400'}`}>
-                  {formStatus.message}
-                </div>
-              )}
+
+              <p
+                role="status"
+                aria-live="polite"
+                className={`min-h-[1.5rem] text-center font-mono text-xs ${
+                  status ? (status.success ? 'text-neon-phosphor' : 'text-neon-amber') : ''
+                }`}
+              >
+                {status?.message}
+              </p>
             </form>
           </div>
         </div>
