@@ -86,6 +86,9 @@ const GlyphParallax = (props: { className?: string }) => (
 interface Cabinet {
   key: 'boat' | 'snake' | 'xai' | 'feelings' | 'parallax';
   repo: string;
+  /** Deployed build. Cards without one fall back to the repo — the remaining
+      three need a Python backend or a native runtime, so there is nothing to link. */
+  live?: string;
   lang: string;
   stack: string;
   Glyph: (props: { className?: string }) => JSX.Element;
@@ -96,6 +99,7 @@ const CABINETS: Cabinet[] = [
   {
     key: 'boat',
     repo: 'interactive-portfolio',
+    live: 'https://interactive-portfolio-self-eight.vercel.app/',
     lang: 'JavaScript',
     stack: 'Three.js · Vite · WebGL',
     Glyph: GlyphBoat,
@@ -104,6 +108,7 @@ const CABINETS: Cabinet[] = [
   {
     key: 'snake',
     repo: 'AISnakeGame',
+    live: 'https://ai-snake-game-ivory.vercel.app/',
     lang: 'JavaScript',
     stack: 'Canvas · Autopilot',
     Glyph: GlyphSnake,
@@ -143,13 +148,13 @@ const ProjectsSection = () => {
         />
 
         <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {CABINETS.map(({ key, repo, lang, stack, Glyph, featured }, index) => {
+          {CABINETS.map(({ key, repo, live, lang, stack, Glyph, featured }, index) => {
             const project = t.projects.items[key];
 
             return (
               <a
                 key={key}
-                href={`https://github.com/iTzMattyz/${repo}`}
+                href={live ?? `https://github.com/iTzMattyz/${repo}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`panel panel-hover bracket sweep-host group relative flex flex-col overflow-hidden ${
