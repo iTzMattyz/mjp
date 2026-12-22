@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useMemo } from 'react';
 
 export type Lang = 'it' | 'en';
 
@@ -213,19 +213,23 @@ const it = {
     description:
       'Che si tratti di un modello di computer vision, di un’applicazione da costruire o di una collaborazione: scrivetemi, rispondo sempre.',
     directTitle: 'Canale diretto',
-    directBlurb: 'Preferite saltare il modulo? Questi canali arrivano dritti a me.',
+    directBlurb: 'Preferite un altro canale? Questi arrivano dritti a me.',
     location: 'Siena, Italia · disponibile da remoto',
     nameLabel: 'Nome e cognome',
     namePlaceholder: 'Mario Rossi',
-    emailLabel: 'Email',
-    emailPlaceholder: 'mario@azienda.it',
     messageLabel: 'Messaggio',
     messagePlaceholder: 'Raccontami del progetto…',
-    submit: 'Invia messaggio',
-    sending: 'Trasmissione in corso…',
-    ok: 'Messaggio ricevuto. Ti rispondo al più presto.',
-    error:
-      'Errore di trasmissione. Riprova, oppure scrivimi direttamente a mattia.prugnoli@gmail.com.',
+    submit: 'Apri nella tua email',
+    subject: 'Dal sito:',
+    hint: 'Si apre il tuo programma di posta con il messaggio già scritto. Se non succede nulla, scrivimi a mattia.prugnoli@gmail.com.',
+  },
+
+  privacy: {
+    aria: 'Privacy',
+    counters: ['cookie', 'dati salvati', 'siti esterni contattati'],
+    title: 'Nessun banner, perché non c’è nulla da accettare',
+    blurb: 'Questi numeri sono contati adesso, nel tuo browser. Il sito non ti traccia.',
+    link: 'Leggi l’informativa privacy',
   },
 
   footer: {
@@ -444,18 +448,23 @@ const en: typeof it = {
     description:
       'Whether it is a computer vision model, an application to build or a collaboration: write to me, I always reply.',
     directTitle: 'Direct channel',
-    directBlurb: 'Rather skip the form? These channels reach me directly.',
+    directBlurb: 'Rather use another channel? These reach me directly.',
     location: 'Siena, Italy · available remotely',
     nameLabel: 'Full name',
     namePlaceholder: 'Jane Doe',
-    emailLabel: 'Email',
-    emailPlaceholder: 'jane@company.com',
     messageLabel: 'Message',
     messagePlaceholder: 'Tell me about the project…',
-    submit: 'Send message',
-    sending: 'Transmitting…',
-    ok: 'Message received. I will get back to you shortly.',
-    error: 'Transmission failed. Try again, or write to me at mattia.prugnoli@gmail.com.',
+    submit: 'Open in your email',
+    subject: 'From the website:',
+    hint: 'Your mail app opens with the message ready to send. If nothing happens, write to me at mattia.prugnoli@gmail.com.',
+  },
+
+  privacy: {
+    aria: 'Privacy',
+    counters: ['cookies', 'saved items', 'outside sites contacted'],
+    title: 'No banner, because there is nothing to accept',
+    blurb: 'These numbers are being counted right now, in your browser. The site does not track you.',
+    link: 'Read the privacy policy',
   },
 
   footer: {
@@ -465,43 +474,42 @@ const en: typeof it = {
   },
 };
 
-const DICT = { it, en };
-const STORAGE_KEY = 'mjp-lang';
+// eslint-disable-next-line react-refresh/only-export-components
+export const DICT = { it, en };
+
+export type Page = 'home' | 'privacy';
+
+/** Every page has one address per language, so search engines can list both. */
+// eslint-disable-next-line react-refresh/only-export-components
+export const pathFor = (lang: Lang, page: Page) =>
+  `${lang === 'en' ? '/en' : ''}${page === 'privacy' ? '/privacy' : ''}/`;
+
+// eslint-disable-next-line react-refresh/only-export-components
+export const routeOf = (path: string): { lang: Lang; page: Page } => ({
+  lang: /^\/en(\/|$)/.test(path) ? 'en' : 'it',
+  page: /\/privacy\/?$/.test(path) ? 'privacy' : 'home',
+});
 
 interface LangValue {
   lang: Lang;
-  setLang: (l: Lang) => void;
+  page: Page;
+  /** Address of the home page in this language. */
+  home: string;
+  /** Goes before `#section` links: empty on the home page itself. */
+  base: string;
   t: typeof it;
 }
 
-const LangContext = createContext<LangValue>({ lang: 'it', setLang: () => {}, t: it });
+const valueFor = (path: string): LangValue => {
+  const { lang, page } = routeOf(path);
+  const home = pathFor(lang, 'home');
+  return { lang, page, home, base: page === 'home' ? '' : home, t: DICT[lang] };
+};
 
-export const LangProvider = ({ children }: { children: React.ReactNode }) => {
-  const [lang, setLang] = useState<Lang>(() => {
-    // Italian is the default; only an explicit past choice overrides it.
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved === 'en' || saved === 'it' ? saved : 'it';
-    } catch {
-      return 'it';
-    }
-  });
+const LangContext = createContext<LangValue>(valueFor('/'));
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      /* private mode: the toggle still works for this visit */
-    }
-    document.documentElement.lang = lang;
-    document.title = DICT[lang].meta.title;
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', DICT[lang].meta.description);
-  }, [lang]);
-
-  const value = useMemo(() => ({ lang, setLang, t: DICT[lang] }), [lang]);
-
+export const LangProvider = ({ path, children }: { path: string; children: React.ReactNode }) => {
+  const value = useMemo(() => valueFor(path), [path]);
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
 };
 

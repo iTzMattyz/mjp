@@ -1,9 +1,7 @@
 import { useState } from 'react';
-import { Github, Linkedin, Loader2, Mail, MapPin, Send } from 'lucide-react';
+import { Github, Linkedin, Mail, MapPin, Send } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import { useLang } from '../i18n';
-
-type Status = { success: boolean; message: string } | null;
 
 const CHANNELS = [
   {
@@ -28,38 +26,19 @@ const CHANNELS = [
 
 const ContactSection = () => {
   const { t } = useLang();
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [sending, setSending] = useState(false);
-  const [status, setStatus] = useState<Status>(null);
+  const [formData, setFormData] = useState({ name: '', message: '' });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // The visitor's own mail app sends the message, so no form service sees it.
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (sending) return;
-
-    setSending(true);
-    setStatus(null);
-
-    try {
-      const response = await fetch('https://formspree.io/f/manjweea', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(formData),
-      });
-
-      if (!response.ok) throw new Error('Submit failed');
-
-      setStatus({ success: true, message: t.contact.ok });
-      setFormData({ name: '', email: '', message: '' });
-    } catch {
-      setStatus({ success: false, message: t.contact.error });
-    } finally {
-      setSending(false);
-    }
+    const subject = encodeURIComponent(`${t.contact.subject} ${formData.name}`);
+    const body = encodeURIComponent(formData.message);
+    window.location.href = `mailto:mattia.prugnoli@gmail.com?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -141,26 +120,6 @@ const ContactSection = () => {
 
               <div>
                 <label
-                  htmlFor="email"
-                  className="mb-2 block font-mono text-[0.68rem] uppercase tracking-[0.18em] text-haze-300"
-                >
-                  <span className="text-neon-cyan">&gt;</span> {t.contact.emailLabel}
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  autoComplete="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  placeholder={t.contact.emailPlaceholder}
-                  className="field"
-                />
-              </div>
-
-              <div>
-                <label
                   htmlFor="message"
                   className="mb-2 block font-mono text-[0.68rem] uppercase tracking-[0.18em] text-haze-300"
                 >
@@ -169,7 +128,7 @@ const ContactSection = () => {
                 <textarea
                   id="message"
                   name="message"
-                  rows={5}
+                  rows={8}
                   value={formData.message}
                   onChange={handleChange}
                   required
@@ -178,29 +137,12 @@ const ContactSection = () => {
                 />
               </div>
 
-              <button type="submit" disabled={sending} className="btn-neon w-full">
-                {sending ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                    {t.contact.sending}
-                  </>
-                ) : (
-                  <>
-                    {t.contact.submit}
-                    <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                  </>
-                )}
+              <button type="submit" className="btn-neon w-full">
+                {t.contact.submit}
+                <Send className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
 
-              <p
-                role="status"
-                aria-live="polite"
-                className={`min-h-[1.5rem] text-center font-mono text-xs ${
-                  status ? (status.success ? 'text-neon-phosphor' : 'text-neon-amber') : ''
-                }`}
-              >
-                {status?.message}
-              </p>
+              <p className="text-center text-sm leading-relaxed text-haze-300">{t.contact.hint}</p>
             </form>
           </div>
         </div>

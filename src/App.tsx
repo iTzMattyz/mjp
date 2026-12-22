@@ -7,12 +7,13 @@ import AISection from './components/AISection';
 import HardwareSection from './components/HardwareSection';
 import EducationSection from './components/EducationSection';
 import ContactSection from './components/ContactSection';
+import PrivacyPage from './components/PrivacyPage';
 import Footer from './components/Footer';
 import { useScrollReveal } from './hooks/useScrollReveal';
 import { useLang } from './i18n';
 
 function App() {
-  const { t } = useLang();
+  const { t, page } = useLang();
   useScrollReveal();
 
   // The browser looks for #contact before React has rendered it, so jump again,
@@ -39,13 +40,19 @@ function App() {
       <Navbar />
 
       <main id="main">
-        <HeroSection />
-        <SkillsSection />
-        <ProjectsSection />
-        <AISection />
-        <HardwareSection />
-        <EducationSection />
-        <ContactSection />
+        {page === 'privacy' ? (
+          <PrivacyPage />
+        ) : (
+          <>
+            <HeroSection />
+            <SkillsSection />
+            <ProjectsSection />
+            <AISection />
+            <HardwareSection />
+            <EducationSection />
+            <ContactSection />
+          </>
+        )}
       </main>
 
       <Footer />

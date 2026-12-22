@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useActiveSection } from '../hooks/useActiveSection';
-import { useLang, type Lang } from '../i18n';
+import { pathFor, useLang, type Lang } from '../i18n';
 
 const LINK_IDS = ['skills', 'projects', 'ai', 'hardware', 'education'] as const;
 const LANGS: Lang[] = ['it', 'en'];
 
-const LangToggle = ({ className = '' }: { className?: string }) => {
-  const { lang, setLang, t } = useLang();
+/** `section` keeps the visitor where they were when the other language loads. */
+const LangToggle = ({ section, className = '' }: { section: string; className?: string }) => {
+  const { lang, page, t } = useLang();
 
   return (
     <div
@@ -16,11 +17,11 @@ const LangToggle = ({ className = '' }: { className?: string }) => {
       className={`flex border border-white/[0.12] ${className}`}
     >
       {LANGS.map((code) => (
-        <button
+        <a
           key={code}
-          type="button"
-          onClick={() => setLang(code)}
-          aria-pressed={lang === code}
+          href={pathFor(code, page) + (section && `#${section}`)}
+          hrefLang={code}
+          aria-current={lang === code ? 'true' : undefined}
           className={`px-2.5 py-1 font-mono text-[0.7rem] font-bold uppercase tracking-[0.14em]
                       transition-colors duration-200 ${
                         lang === code
@@ -29,14 +30,14 @@ const LangToggle = ({ className = '' }: { className?: string }) => {
                       }`}
         >
           {code}
-        </button>
+        </a>
       ))}
     </div>
   );
 };
 
 const Navbar = () => {
-  const { t } = useLang();
+  const { t, base } = useLang();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -69,7 +70,7 @@ const Navbar = () => {
       }`}
     >
       <nav className="section-shell flex items-center justify-between gap-4" aria-label={t.meta.navAria}>
-        <a href="#top" className="group flex items-center gap-3">
+        <a href={`${base}#top`} className="group flex items-center gap-3">
           <span
             className="grid h-9 w-9 shrink-0 place-items-center border border-neon-magenta/60
                        font-display text-sm font-bold tracking-tight text-neon-magenta
@@ -89,7 +90,7 @@ const Navbar = () => {
           {LINK_IDS.map((id) => (
             <a
               key={id}
-              href={`#${id}`}
+              href={`${base}#${id}`}
               aria-current={active === id ? 'true' : undefined}
               className={`relative px-3 py-2 font-mono text-xs font-medium uppercase tracking-[0.16em]
                           transition-colors duration-200 ${
@@ -106,10 +107,10 @@ const Navbar = () => {
             </a>
           ))}
 
-          <LangToggle className="ml-3" />
+          <LangToggle section={active} className="ml-3" />
 
           <a
-            href="#contact"
+            href={`${base}#contact`}
             className="ml-3 border border-neon-magenta bg-neon-magenta px-4 py-2 font-mono text-xs
                        font-bold uppercase tracking-[0.16em] text-void-950 transition-colors
                        duration-200 hover:bg-neon-pink"
@@ -119,7 +120,7 @@ const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
-          <LangToggle />
+          <LangToggle section={active} />
           <button
             type="button"
             onClick={() => setIsMenuOpen((v) => !v)}
@@ -144,7 +145,7 @@ const Navbar = () => {
           {LINK_IDS.map((id) => (
             <a
               key={id}
-              href={`#${id}`}
+              href={`${base}#${id}`}
               onClick={close}
               className={`border-l-2 px-3 py-3 font-mono text-sm uppercase tracking-[0.16em]
                           transition-colors ${
@@ -157,7 +158,7 @@ const Navbar = () => {
             </a>
           ))}
           <a
-            href="#contact"
+            href={`${base}#contact`}
             onClick={close}
             className="mt-2 bg-neon-magenta px-4 py-3 text-center font-mono text-sm font-bold
                        uppercase tracking-[0.16em] text-void-950"
