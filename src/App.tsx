@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import SkillsSection from './components/SkillsSection';
@@ -13,6 +14,14 @@ import { useLang } from './i18n';
 function App() {
   const { t } = useLang();
   useScrollReveal();
+
+  // The browser looks for #contact before React has rendered it, so jump again,
+  // once the fonts are in and the page has its final height.
+  useEffect(() => {
+    document.fonts.ready.then(() => {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+    });
+  }, []);
 
   return (
     <div className="relative font-sans">
