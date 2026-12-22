@@ -5,7 +5,7 @@ import { revealDelay } from '../hooks/useScrollReveal';
 import { useLang } from '../i18n';
 
 interface Cabinet {
-  key: 'boat' | 'snake' | 'monopoly' | 'catan' | 'gitwhy';
+  key: 'boat' | 'snake' | 'piazza' | 'hex' | 'gitwhy';
   repo: string;
   /** Deployed build. Cards without one fall back to the repo: there is
       nothing hosted to link. */
@@ -28,12 +28,12 @@ const BoatBanner = () => (
   />
 );
 
-const MonopolyBanner = () => (
-  <img src="/monopoly.jpg" alt="" width={800} height={472} loading="lazy" className="h-full w-full object-cover" />
+const PiazzaBanner = () => (
+  <img src="/piazza.jpg" alt="" width={800} height={472} loading="lazy" className="h-full w-full object-cover" />
 );
 
-const CatanBanner = () => (
-  <img src="/catan.jpg" alt="" width={800} height={472} loading="lazy" className="h-full w-full object-cover" />
+const HexBanner = () => (
+  <img src="/hex-settlers.jpg" alt="" width={800} height={472} loading="lazy" className="h-full w-full object-cover" />
 );
 
 /** The example from the git-why README, shortened to fit. */
@@ -71,19 +71,20 @@ const CABINETS: Cabinet[] = [
     Banner: SnakeDemo,
   },
   {
-    key: 'monopoly',
-    repo: 'monopoly-online',
+    key: 'piazza',
+    repo: 'piazza',
+    live: 'https://piazza-vrk5.onrender.com/',
     lang: 'TypeScript',
     stack: 'Three.js · WebSocket',
-    Banner: MonopolyBanner,
+    Banner: PiazzaBanner,
   },
   {
-    key: 'catan',
-    repo: 'catan-online',
+    key: 'hex',
+    repo: 'hex-settlers',
     live: 'https://hex-settlers-xdca.onrender.com/',
     lang: 'TypeScript',
     stack: 'React Three Fiber · Socket.IO',
-    Banner: CatanBanner,
+    Banner: HexBanner,
   },
   { key: 'gitwhy', repo: 'git-why', lang: 'Rust', stack: 'tree-sitter · CLI', Banner: GitWhyBanner },
 ];

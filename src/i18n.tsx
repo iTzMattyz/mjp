@@ -101,16 +101,16 @@ const it = {
           'Snake in cui il pilota è un autopilota: l’algoritmo sceglie la rotta verso la mela evitando di chiudersi addosso. Velocità regolabile, commenti a schermo e tipografia retrowave. La partita qui sopra è vera, in diretta.',
         type: 'Game con autopilota',
       },
-      monopoly: {
-        title: 'Monopoly Online',
+      piazza: {
+        title: 'Piazza',
         description:
-          'Monopoly multigiocatore nel browser, su un tavolo 3D. Tabellone, regole e carte si cambiano da file di testo, e 285 test controllano che i conti tornino. Progetto amatoriale non ufficiale.',
+          'Compra e costruisci nelle vie di Siena, contro due bot o con gli amici, su un tavolo 3D. Tabellone, regole e carte si cambiano da file di testo, e 289 test controllano che i conti tornino. Il primo avvio può richiedere un minuto.',
         type: 'Gioco multiplayer 3D',
       },
-      catan: {
+      hex: {
         title: 'Hex Settlers',
         description:
-          'Le regole base di Catan per 2-4 giocatori, su una plancia 3D animata. Il server applica ogni regola, e chi perde la connessione ritrova il suo posto. Progetto amatoriale non ufficiale. Il primo avvio può richiedere un minuto.',
+          'Un gioco di insediamenti e scambi, contro due bot o con gli amici, su una plancia 3D animata. Il server applica ogni regola, e chi perde la connessione ritrova il suo posto. Il primo avvio può richiedere un minuto.',
         type: 'Gioco multiplayer 3D',
       },
       gitwhy: {
@@ -326,16 +326,16 @@ const en: typeof it = {
           'Snake with an autopilot at the wheel: the algorithm picks its route to the apple while avoiding boxing itself in. Adjustable speed, on-screen commentary and retrowave type. The game above is real, and live.',
         type: 'Autopiloted game',
       },
-      monopoly: {
-        title: 'Monopoly Online',
+      piazza: {
+        title: 'Piazza',
         description:
-          'Multiplayer Monopoly in the browser, on a 3D table. The board, rules and cards are plain text files you can edit, and 285 tests check that the money adds up. Unofficial fan project.',
+          'Buy and build in the streets of Siena, against two bots or with friends, on a 3D table. The board, rules and cards are plain text files you can edit, and 289 tests check that the money adds up. The first load can take a minute.',
         type: '3D multiplayer game',
       },
-      catan: {
+      hex: {
         title: 'Hex Settlers',
         description:
-          'The base rules of Catan for 2 to 4 players, on an animated 3D board. The server enforces every rule, and anyone who drops out gets their seat back. Unofficial fan project. The first load can take a minute.',
+          'A game of settling and trading, against two bots or with friends, on an animated 3D board. The server enforces every rule, and anyone who drops out gets their seat back. The first load can take a minute.',
         type: '3D multiplayer game',
       },
       gitwhy: {
