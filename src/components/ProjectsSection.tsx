@@ -1,11 +1,11 @@
 import { ArrowUpRight, Github, Play } from 'lucide-react';
 import SectionHeading from './SectionHeading';
+import SnakeDemo from './SnakeDemo';
 import { revealDelay } from '../hooks/useScrollReveal';
 import { useLang } from '../i18n';
 
 /* ── Cabinet glyphs ────────────────────────────────────────────────────────
-   One drawing per repo, each showing what the project actually does. Six
-   generic lucide icons would have been faster and would have looked like
+   One drawing for each repo that has nothing live to show. Generic lucide icons would have been faster and would have looked like
    every other portfolio; these are the point of the section.               */
 
 const glyphProps = {
@@ -17,18 +17,6 @@ const glyphProps = {
   strokeLinejoin: 'round' as const,
   'aria-hidden': true,
 };
-
-/** A boat crossing the sea toward an island — the portfolio you sail. */
-const GlyphBoat = (props: { className?: string }) => (
-  <svg {...glyphProps} {...props}>
-    <path d="M24 6 v18" />
-    <path d="M24 8 l10 6 l-10 5 Z" fill="currentColor" fillOpacity="0.18" />
-    <path d="M14 24 h20 l-4 8 h-12 Z" fill="currentColor" fillOpacity="0.14" />
-    <path d="M4 36 q5 -3 9 0 t9 0 t9 0 t9 0" opacity="0.7" />
-    <path d="M4 42 q5 -3 9 0 t9 0 t9 0 t9 0" opacity="0.35" />
-    <path d="M36 20 l4 -6 l4 6 Z" opacity="0.5" />
-  </svg>
-);
 
 /** Grad-CAM activation grid, hot in the middle. */
 const GlyphXai = (props: { className?: string }) => (
@@ -59,18 +47,6 @@ const GlyphFeelings = (props: { className?: string }) => (
   </svg>
 );
 
-/** Snake on its grid, one apple ahead of the head. */
-const GlyphSnake = (props: { className?: string }) => (
-  <svg {...glyphProps} {...props}>
-    <rect x="4.5" y="4.5" width="39" height="39" opacity="0.4" />
-    <path d="M12 34 v-10 h10 v-8 h10" strokeWidth="4" opacity="0.35" />
-    <path d="M12 34 v-10 h10 v-8 h10" strokeWidth="1.5" />
-    <rect x="30" y="13" width="6" height="6" fill="currentColor" stroke="none" />
-    <circle cx="36" cy="30" r="3" fill="currentColor" fillOpacity="0.5" />
-    <path d="M36 27 v-2" opacity="0.6" />
-  </svg>
-);
-
 /** Escape-room door with the offset layers the name refers to. */
 const GlyphParallax = (props: { className?: string }) => (
   <svg {...glyphProps} {...props}>
@@ -91,9 +67,22 @@ interface Cabinet {
   live?: string;
   lang: string;
   stack: string;
-  Glyph: (props: { className?: string }) => JSX.Element;
+  Glyph?: (props: { className?: string }) => JSX.Element;
+  /** Full-width picture of the real thing, in place of a glyph. */
+  Banner?: () => JSX.Element;
   featured?: boolean;
 }
+
+const BoatBanner = () => (
+  <img
+    src="/boat.jpg"
+    alt=""
+    width={1240}
+    height={450}
+    loading="lazy"
+    className="h-full w-full object-cover object-[35%_30%]"
+  />
+);
 
 const CABINETS: Cabinet[] = [
   {
@@ -102,7 +91,7 @@ const CABINETS: Cabinet[] = [
     live: 'https://interactive-portfolio-self-eight.vercel.app/',
     lang: 'JavaScript',
     stack: 'Three.js · Vite · WebGL',
-    Glyph: GlyphBoat,
+    Banner: BoatBanner,
     featured: true,
   },
   {
@@ -111,7 +100,7 @@ const CABINETS: Cabinet[] = [
     live: 'https://ai-snake-game-ivory.vercel.app/',
     lang: 'JavaScript',
     stack: 'Canvas · Autopilot',
-    Glyph: GlyphSnake,
+    Banner: SnakeDemo,
   },
   { key: 'xai', repo: 'ExplainMyModel', lang: 'JavaScript', stack: 'Grad-CAM · CNN', Glyph: GlyphXai },
   {
@@ -148,7 +137,7 @@ const ProjectsSection = () => {
         />
 
         <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {CABINETS.map(({ key, repo, live, lang, stack, Glyph, featured }, index) => {
+          {CABINETS.map(({ key, repo, live, lang, stack, Glyph, Banner, featured }, index) => {
             const project = t.projects.items[key];
 
             return (
@@ -180,18 +169,18 @@ const ProjectsSection = () => {
                   </span>
                 </div>
 
-                <div
-                  className={`relative flex flex-1 flex-col p-6 ${
-                    featured ? 'sm:flex-row sm:items-start sm:gap-8 sm:p-8' : ''
-                  }`}
-                >
-                  <Glyph
-                    className={`shrink-0 text-neon-cyan transition-colors duration-300 group-hover:text-neon-magenta ${
-                      featured ? 'h-20 w-20' : 'h-14 w-14'
-                    }`}
-                  />
+                {Banner && (
+                  <div className="h-56 border-b border-white/10">
+                    <Banner />
+                  </div>
+                )}
 
-                  <div className="mt-5 flex flex-1 flex-col sm:mt-0">
+                <div className="relative flex flex-1 flex-col p-6">
+                  {Glyph && (
+                    <Glyph className="mb-5 h-14 w-14 shrink-0 text-neon-cyan transition-colors duration-300 group-hover:text-neon-magenta" />
+                  )}
+
+                  <div className="flex flex-1 flex-col">
                     <h3
                       className={`font-display font-semibold uppercase leading-tight tracking-wide text-haze-100
                                   transition-colors duration-300 group-hover:text-neon-cyan ${

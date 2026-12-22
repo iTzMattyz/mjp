@@ -20,8 +20,6 @@
 
   html {
     scroll-behavior: smooth;
-    /* Keep anchored sections clear of the fixed navbar. */
-    scroll-padding-top: 6rem;
   }
 
   body {
@@ -297,14 +295,15 @@
 .grid-floor {
   position: absolute;
   bottom: 0;
-  left: -25%;
-  width: 150%;
-  height: 22rem;
+  /* Far wider than the page: perspective shrinks the far edge to a third. */
+  left: -100%;
+  width: 300%;
+  height: 40rem;
   background-image:
     linear-gradient(to bottom, rgba(255, 46, 151, 0.55) 1px, transparent 1px),
     linear-gradient(to right, rgba(0, 229, 255, 0.32) 1px, transparent 1px);
   background-size: 60px 60px;
-  transform: perspective(300px) rotateX(74deg);
+  transform: perspective(300px) rotateX(60deg);
   transform-origin: bottom center;
   mask-image: linear-gradient(to bottom, transparent 8%, #000 55%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 8%, #000 55%);
@@ -425,6 +424,54 @@
   60%  { transform: translate3d(-18px, -14px, 0); }
   80%  { transform: translate3d(30px, 22px, 0); }
   100% { transform: translate3d(0, 0, 0); }
+}
+
+/* These live here, not in tailwind.config.js: Tailwind drops any keyframes
+   that no animate-* class uses, and the rules above use them directly.      */
+@keyframes type {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes blink {
+  0%, 49%   { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* A tracking band drifting down the screen, like a misaligned VHS head. */
+@keyframes tracking {
+  from { transform: translateY(-12vh); }
+  to   { transform: translateY(112vh); }
+}
+
+/* Mains-hum brightness wobble. Deliberately tiny: readable > authentic. */
+@keyframes flicker {
+  0%, 100% { opacity: 0.28; }
+  48%      { opacity: 0.32; }
+  50%      { opacity: 0.2; }
+  52%      { opacity: 0.33; }
+}
+
+/* Footer horizon: the grid runs toward the viewer one cell per cycle. */
+@keyframes gridRun {
+  from { background-position: 0 0; }
+  to   { background-position: 0 60px; }
+}
+
+/* Card hover: a single scanline sweeps top to bottom. */
+@keyframes sweep {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(1000%); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(4%, -6%, 0) scale(1.12); }
+}
+
+@keyframes driftAlt {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.08); }
+  50%      { transform: translate3d(-5%, 5%, 0) scale(1); }
 }
 
 /* Hero wireframe creeps upward — one cell per cycle, so it loops seamlessly. */

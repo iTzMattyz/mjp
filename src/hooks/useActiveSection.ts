@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Scrollspy: returns the id of the section currently closest to the top of
- * the viewport, so the navbar can highlight where the visitor is.
+ * Scrollspy: returns the id of the section under the navbar, so it can be
+ * highlighted, or '' when the visitor is in none of them (hero, contact).
  */
 export function useActiveSection(ids: string[]) {
   const [active, setActive] = useState('');
@@ -14,13 +14,18 @@ export function useActiveSection(ids: string[]) {
 
     if (sections.length === 0) return;
 
+    // The observer only reports sections whose state changed, so remember the rest.
+    const inBand = new Set<string>();
+
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        entries.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) inBand.add(target.id);
+          else inBand.delete(target.id);
+        });
 
-        if (visible.length > 0) setActive(visible[0].target.id);
+        // Two sections share the band at a boundary: the lower one is arriving.
+        setActive(ids.filter((id) => inBand.has(id)).pop() ?? '');
       },
       // Band across the upper-middle of the viewport: a section counts as
       // "active" once its content sits under the navbar, not when it merely peeks in.

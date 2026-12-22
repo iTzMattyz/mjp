@@ -21,7 +21,7 @@ const Footer = () => {
       {/* The one outrun horizon on the site. Held back until here so it lands. */}
       <div className="relative h-40 overflow-hidden sm:h-48" aria-hidden="true">
         <div className="grid-floor" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-void-950 via-void-950/80 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-void-950 to-transparent" />
       </div>
 
       <div className="section-shell relative -mt-10 pb-10">

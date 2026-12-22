@@ -137,7 +137,7 @@ const HeroSection = () => {
                     <span className="block font-display text-3xl font-bold text-neon-cyan">
                       {stat.value}
                     </span>
-                    <span className="mt-1 block font-mono text-[0.62rem] uppercase leading-snug tracking-[0.14em] text-haze-400">
+                    <span className="mt-1 block font-mono text-[0.62rem] uppercase leading-snug tracking-[0.06em] text-haze-400 sm:tracking-[0.14em]">
                       {stat.label}
                     </span>
                   </dd>
@@ -176,7 +176,7 @@ const HeroSection = () => {
                 </div>
               </div>
 
-              <div className="panel absolute -bottom-6 left-1/2 w-[88%] -translate-x-1/2 px-4 py-3 backdrop-blur-md">
+              <div className="panel mx-auto mt-3 w-64 px-4 py-3 text-left sm:w-80 lg:w-full lg:max-w-[25rem]">
                 <p className="font-display text-sm font-semibold uppercase tracking-wide text-haze-100">
                   {t.hero.badgeTitle}
                 </p>

@@ -98,7 +98,7 @@ const it = {
       snake: {
         title: 'Il serpente che gioca da solo',
         description:
-          'Snake in cui il pilota è un autopilota: l’algoritmo sceglie la rotta verso la mela evitando di chiudersi addosso. Velocità regolabile, commenti a schermo e tipografia retrowave.',
+          'Snake in cui il pilota è un autopilota: l’algoritmo sceglie la rotta verso la mela evitando di chiudersi addosso. Velocità regolabile, commenti a schermo e tipografia retrowave. La partita qui sopra è vera, in diretta.',
         type: 'Game con autopilota',
       },
       xai: {
@@ -127,7 +127,15 @@ const it = {
     title: 'Insegno alle macchine a vedere',
     description:
       'Il cuore del mio percorso: portare modelli di visione artificiale dal paper al caso d’uso reale, misurando i risultati invece di dichiararli.',
-    hudCaption: 'Output del rilevatore · frame 0142',
+    demo: {
+      hint: 'Passa sulla foto, o toccala, per isolare un oggetto.',
+      note: 'La mia tesi era su Segment Anything: un punto in ingresso, una maschera in uscita. Questa è la stessa idea in miniatura, senza rete neurale, e gira nel tuo browser.',
+      aria: 'Demo di segmentazione. Usa le frecce per spostare il punto.',
+      alt: 'Times Square: cartelloni luminosi, grattacieli e passanti',
+      mask: 'maschera',
+      stability: 'stabilità',
+      none: 'Nessuna maschera qui: prova un altro punto',
+    },
     capabilities: {
       vision: {
         title: 'Computer Vision',
@@ -315,7 +323,7 @@ const en: typeof it = {
       snake: {
         title: 'The snake that plays itself',
         description:
-          'Snake with an autopilot at the wheel: the algorithm picks its route to the apple while avoiding boxing itself in. Adjustable speed, on-screen commentary and retrowave type.',
+          'Snake with an autopilot at the wheel: the algorithm picks its route to the apple while avoiding boxing itself in. Adjustable speed, on-screen commentary and retrowave type. The game above is real, and live.',
         type: 'Autopiloted game',
       },
       xai: {
@@ -344,7 +352,15 @@ const en: typeof it = {
     title: 'I teach machines to see',
     description:
       'The centre of my work: taking computer vision models from the paper to the real use case, measuring results instead of asserting them.',
-    hudCaption: 'Detector output · frame 0142',
+    demo: {
+      hint: 'Move over the photo, or tap it, to pick out an object.',
+      note: 'My thesis was on Segment Anything: one point in, one mask out. This is the same idea in miniature, with no neural network, running in your browser.',
+      aria: 'Segmentation demo. Use the arrow keys to move the point.',
+      alt: 'Times Square: lit billboards, skyscrapers and people walking',
+      mask: 'mask',
+      stability: 'stability',
+      none: 'No mask here: try another point',
+    },
     capabilities: {
       vision: {
         title: 'Computer Vision',
