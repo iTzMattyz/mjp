@@ -101,6 +101,24 @@ const it = {
           'Snake in cui il pilota è un autopilota: l’algoritmo sceglie la rotta verso la mela evitando di chiudersi addosso. Velocità regolabile, commenti a schermo e tipografia retrowave. La partita qui sopra è vera, in diretta.',
         type: 'Game con autopilota',
       },
+      monopoly: {
+        title: 'Monopoly Online',
+        description:
+          'Monopoly multigiocatore nel browser, su un tavolo 3D. Tabellone, regole e carte si cambiano da file di testo, e 285 test controllano che i conti tornino. Progetto amatoriale non ufficiale.',
+        type: 'Gioco multiplayer 3D',
+      },
+      catan: {
+        title: 'Catan Online',
+        description:
+          'Il gioco base di Catan per 2-4 giocatori, con plancia 3D animata. Il server applica ogni regola, e chi perde la connessione ritrova il suo posto. Progetto amatoriale non ufficiale.',
+        type: 'Gioco multiplayer 3D',
+      },
+      gitwhy: {
+        title: 'git-why',
+        description:
+          'git blame dice chi ha toccato una riga. git why dice perché esiste, e se qualcuno ha già provato a cancellarla. Per codice Python.',
+        type: 'Tool da riga di comando',
+      },
       xai: {
         title: 'ExplainMyModel',
         description:
@@ -325,6 +343,24 @@ const en: typeof it = {
         description:
           'Snake with an autopilot at the wheel: the algorithm picks its route to the apple while avoiding boxing itself in. Adjustable speed, on-screen commentary and retrowave type. The game above is real, and live.',
         type: 'Autopiloted game',
+      },
+      monopoly: {
+        title: 'Monopoly Online',
+        description:
+          'Multiplayer Monopoly in the browser, on a 3D table. The board, rules and cards are plain text files you can edit, and 285 tests check that the money adds up. Unofficial fan project.',
+        type: '3D multiplayer game',
+      },
+      catan: {
+        title: 'Catan Online',
+        description:
+          'The Catan base game for 2 to 4 players, on an animated 3D board. The server enforces every rule, and anyone who drops out gets their seat back. Unofficial fan project.',
+        type: '3D multiplayer game',
+      },
+      gitwhy: {
+        title: 'git-why',
+        description:
+          'git blame tells you who touched a line. git why tells you why it exists, and whether someone already tried deleting it. For Python code.',
+        type: 'Command-line tool',
       },
       xai: {
         title: 'ExplainMyModel',

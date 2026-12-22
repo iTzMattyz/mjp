@@ -60,10 +60,10 @@ const GlyphParallax = (props: { className?: string }) => (
 );
 
 interface Cabinet {
-  key: 'boat' | 'snake' | 'xai' | 'feelings' | 'parallax';
+  key: 'boat' | 'snake' | 'monopoly' | 'catan' | 'gitwhy' | 'xai' | 'feelings' | 'parallax';
   repo: string;
-  /** Deployed build. Cards without one fall back to the repo — the remaining
-      three need a Python backend or a native runtime, so there is nothing to link. */
+  /** Deployed build. Cards without one fall back to the repo: they need a
+      server or a native runtime, so there is nothing to link. */
   live?: string;
   lang: string;
   stack: string;
@@ -84,6 +84,30 @@ const BoatBanner = () => (
   />
 );
 
+const MonopolyBanner = () => (
+  <img src="/monopoly.jpg" alt="" width={800} height={472} loading="lazy" className="h-full w-full object-cover" />
+);
+
+const CatanBanner = () => (
+  <img src="/catan.jpg" alt="" width={800} height={472} loading="lazy" className="h-full w-full object-cover" />
+);
+
+/** The example from the git-why README, shortened to fit. */
+const GitWhyBanner = () => (
+  <pre
+    className="h-full overflow-hidden bg-black/40 p-5 font-mono text-[0.68rem] leading-[1.75] text-haze-300"
+    aria-hidden="true"
+  >
+    <span className="text-haze-100">$ git why src/auth.py:3</span>
+    {'\n  if token.exp <= now:\n\n'}
+    {'BORN       2023-04-11\n           fix: session leak\n'}
+    <span className="text-neon-magenta">{'! DELETED  2024-01-09\n'}</span>
+    {'           simplify auth\n'}
+    <span className="text-neon-phosphor">{'! RESTORE  2024-01-12\n'}</span>
+    {'           Revert simplify auth'}
+  </pre>
+);
+
 const CABINETS: Cabinet[] = [
   {
     key: 'boat',
@@ -102,6 +126,21 @@ const CABINETS: Cabinet[] = [
     stack: 'Canvas · Autopilot',
     Banner: SnakeDemo,
   },
+  {
+    key: 'monopoly',
+    repo: 'monopoly-online',
+    lang: 'TypeScript',
+    stack: 'Three.js · WebSocket',
+    Banner: MonopolyBanner,
+  },
+  {
+    key: 'catan',
+    repo: 'catan-online',
+    lang: 'TypeScript',
+    stack: 'React Three Fiber · Socket.IO',
+    Banner: CatanBanner,
+  },
+  { key: 'gitwhy', repo: 'git-why', lang: 'Rust', stack: 'tree-sitter · CLI', Banner: GitWhyBanner },
   { key: 'xai', repo: 'ExplainMyModel', lang: 'JavaScript', stack: 'Grad-CAM · CNN', Glyph: GlyphXai },
   {
     key: 'feelings',
