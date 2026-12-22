@@ -4,72 +4,16 @@ import SnakeDemo from './SnakeDemo';
 import { revealDelay } from '../hooks/useScrollReveal';
 import { useLang } from '../i18n';
 
-/* ── Cabinet glyphs ────────────────────────────────────────────────────────
-   One drawing for each repo that has nothing live to show. Generic lucide icons would have been faster and would have looked like
-   every other portfolio; these are the point of the section.               */
-
-const glyphProps = {
-  viewBox: '0 0 48 48',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.5,
-  strokeLinecap: 'round' as const,
-  strokeLinejoin: 'round' as const,
-  'aria-hidden': true,
-};
-
-/** Grad-CAM activation grid, hot in the middle. */
-const GlyphXai = (props: { className?: string }) => (
-  <svg {...glyphProps} {...props}>
-    <rect x="6.5" y="6.5" width="35" height="35" opacity="0.5" />
-    {[0.12, 0.28, 0.12, 0.3, 0.85, 0.45, 0.16, 0.5, 0.2].map((o, i) => (
-      <rect
-        key={i}
-        x={9 + (i % 3) * 11}
-        y={9 + Math.floor(i / 3) * 11}
-        width="9"
-        height="9"
-        fill="currentColor"
-        fillOpacity={o}
-        stroke="none"
-      />
-    ))}
-    <path d="M24 2 v4 M24 42 v4 M2 24 h4 M42 24 h4" opacity="0.6" />
-  </svg>
-);
-
-/** Two lobby bubbles sharing a mood waveform. */
-const GlyphFeelings = (props: { className?: string }) => (
-  <svg {...glyphProps} {...props}>
-    <path d="M6 9 h24 v16 h-14 l-6 6 v-6 h-4 Z" />
-    <path d="M18 21 h24 v16 h-4 v6 l-6 -6 h-14 Z" fill="currentColor" fillOpacity="0.14" />
-    <path d="M22 29 l3 -4 l3 8 l3 -6 l3 2 h4" />
-  </svg>
-);
-
-/** Escape-room door with the offset layers the name refers to. */
-const GlyphParallax = (props: { className?: string }) => (
-  <svg {...glyphProps} {...props}>
-    <path d="M14 8 h20 v36 h-20 Z" opacity="0.3" />
-    <path d="M10 6 h20 v38 h-20 Z" fill="currentColor" fillOpacity="0.12" />
-    <circle cx="25" cy="26" r="2" />
-    <path d="M25 28 v4" />
-    <path d="M38 14 v24" opacity="0.35" />
-    <path d="M43 18 v16" opacity="0.2" />
-  </svg>
-);
-
 interface Cabinet {
-  key: 'boat' | 'snake' | 'monopoly' | 'catan' | 'gitwhy' | 'xai' | 'feelings' | 'parallax';
+  key: 'boat' | 'snake' | 'monopoly' | 'catan' | 'gitwhy';
   repo: string;
-  /** Deployed build. Cards without one fall back to the repo: they need a
-      server or a native runtime, so there is nothing to link. */
+  /** Deployed build. Cards without one fall back to the repo: there is
+      nothing hosted to link. */
   live?: string;
   lang: string;
   stack: string;
-  Glyph?: (props: { className?: string }) => JSX.Element;
-  /** Full-width picture of the real thing, in place of a glyph. */
-  Banner?: () => JSX.Element;
+  /** Full-width picture of the real thing. */
+  Banner: () => JSX.Element;
   featured?: boolean;
 }
 
@@ -136,20 +80,12 @@ const CABINETS: Cabinet[] = [
   {
     key: 'catan',
     repo: 'catan-online',
+    live: 'https://hex-settlers-xdca.onrender.com/',
     lang: 'TypeScript',
     stack: 'React Three Fiber · Socket.IO',
     Banner: CatanBanner,
   },
   { key: 'gitwhy', repo: 'git-why', lang: 'Rust', stack: 'tree-sitter · CLI', Banner: GitWhyBanner },
-  { key: 'xai', repo: 'ExplainMyModel', lang: 'JavaScript', stack: 'Grad-CAM · CNN', Glyph: GlyphXai },
-  {
-    key: 'feelings',
-    repo: 'FeelingsApp',
-    lang: 'JavaScript',
-    stack: 'React · Firebase',
-    Glyph: GlyphFeelings,
-  },
-  { key: 'parallax', repo: 'Paralllax', lang: 'GDScript', stack: 'Godot Engine', Glyph: GlyphParallax },
 ];
 
 const SpecRow = ({ label, value }: { label: string; value: string }) => (
@@ -176,7 +112,7 @@ const ProjectsSection = () => {
         />
 
         <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {CABINETS.map(({ key, repo, live, lang, stack, Glyph, Banner, featured }, index) => {
+          {CABINETS.map(({ key, repo, live, lang, stack, Banner, featured }, index) => {
             const project = t.projects.items[key];
 
             return (
@@ -208,17 +144,11 @@ const ProjectsSection = () => {
                   </span>
                 </div>
 
-                {Banner && (
-                  <div className="h-56 border-b border-white/10">
-                    <Banner />
-                  </div>
-                )}
+                <div className="h-56 border-b border-white/10">
+                  <Banner />
+                </div>
 
                 <div className="relative flex flex-1 flex-col p-6">
-                  {Glyph && (
-                    <Glyph className="mb-5 h-14 w-14 shrink-0 text-neon-cyan transition-colors duration-300 group-hover:text-neon-magenta" />
-                  )}
-
                   <div className="flex flex-1 flex-col">
                     <h3
                       className={`font-display font-semibold uppercase leading-tight tracking-wide text-haze-100

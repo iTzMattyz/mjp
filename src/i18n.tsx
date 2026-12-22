@@ -85,7 +85,7 @@ const it = {
     eyebrow: 'SELECT PROJECT',
     title: 'Codice che potete leggere, non solo promesse',
     description:
-      'Ogni progetto è pubblico su GitHub: dal portfolio 3D che si naviga in barca agli strumenti di explainable AI, fino ai giochi scritti da zero.',
+      'Ogni progetto è pubblico su GitHub: dal portfolio 3D che si naviga in barca ai giochi multiplayer, fino agli strumenti per chi programma.',
     allRepos: 'Tutti i repository su GitHub',
     run: 'ESEGUI',
     items: {
@@ -108,9 +108,9 @@ const it = {
         type: 'Gioco multiplayer 3D',
       },
       catan: {
-        title: 'Catan Online',
+        title: 'Hex Settlers',
         description:
-          'Il gioco base di Catan per 2-4 giocatori, con plancia 3D animata. Il server applica ogni regola, e chi perde la connessione ritrova il suo posto. Progetto amatoriale non ufficiale.',
+          'Le regole base di Catan per 2-4 giocatori, su una plancia 3D animata. Il server applica ogni regola, e chi perde la connessione ritrova il suo posto. Progetto amatoriale non ufficiale. Il primo avvio può richiedere un minuto.',
         type: 'Gioco multiplayer 3D',
       },
       gitwhy: {
@@ -118,24 +118,6 @@ const it = {
         description:
           'git blame dice chi ha toccato una riga. git why dice perché esiste, e se qualcuno ha già provato a cancellarla. Per codice Python.',
         type: 'Tool da riga di comando',
-      },
-      xai: {
-        title: 'ExplainMyModel',
-        description:
-          'Strumento di explainable AI che mostra come una rete neurale convoluzionale “vede” un’immagine, tramite Grad-CAM e mappe di attivazione.',
-        type: 'Tool XAI',
-      },
-      feelings: {
-        title: 'FeelingsApp',
-        description:
-          'Applicazione social in tempo reale per condividere il proprio stato d’animo in lobby condivise. Costruita con React e Firebase.',
-        type: 'Web app realtime',
-      },
-      parallax: {
-        title: 'Paralllax',
-        description:
-          'Escape room sviluppata con il motore Godot: level design, logica degli enigmi e scripting di gioco in GDScript.',
-        type: 'Game',
       },
     },
   },
@@ -328,7 +310,7 @@ const en: typeof it = {
     eyebrow: 'SELECT PROJECT',
     title: 'Code you can read, not just claims',
     description:
-      'Every project is public on GitHub: from a 3D portfolio you sail through to explainable-AI tooling and games written from scratch.',
+      'Every project is public on GitHub: from a 3D portfolio you sail through to multiplayer games and tools for developers.',
     allRepos: 'All repositories on GitHub',
     run: 'RUN',
     items: {
@@ -351,9 +333,9 @@ const en: typeof it = {
         type: '3D multiplayer game',
       },
       catan: {
-        title: 'Catan Online',
+        title: 'Hex Settlers',
         description:
-          'The Catan base game for 2 to 4 players, on an animated 3D board. The server enforces every rule, and anyone who drops out gets their seat back. Unofficial fan project.',
+          'The base rules of Catan for 2 to 4 players, on an animated 3D board. The server enforces every rule, and anyone who drops out gets their seat back. Unofficial fan project. The first load can take a minute.',
         type: '3D multiplayer game',
       },
       gitwhy: {
@@ -361,24 +343,6 @@ const en: typeof it = {
         description:
           'git blame tells you who touched a line. git why tells you why it exists, and whether someone already tried deleting it. For Python code.',
         type: 'Command-line tool',
-      },
-      xai: {
-        title: 'ExplainMyModel',
-        description:
-          'Explainable-AI tool that shows how a convolutional neural network “sees” an image, through Grad-CAM and activation maps.',
-        type: 'XAI tool',
-      },
-      feelings: {
-        title: 'FeelingsApp',
-        description:
-          'Realtime social app for sharing how you feel inside shared lobbies. Built with React and Firebase.',
-        type: 'Realtime web app',
-      },
-      parallax: {
-        title: 'Paralllax',
-        description:
-          'Escape-room game built in the Godot engine: level design, puzzle logic and gameplay scripting in GDScript.',
-        type: 'Game',
       },
     },
   },
