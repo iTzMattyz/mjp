@@ -51,6 +51,11 @@
     line-height: 1.1;
     text-wrap: balance;
   }
+
+  /* No single word left alone on the last line. */
+  p {
+    text-wrap: pretty;
+  }
 }
 
 @layer components {
@@ -74,22 +79,18 @@
   /* Header strip for a panel, like a window title bar on a workstation. */
   .panel-bar {
     @apply flex items-center justify-between gap-3 border-b border-white/10 bg-white/[0.03]
-           px-4 py-2 font-mono text-[0.65rem] uppercase tracking-[0.22em] text-haze-300;
+           px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-haze-300;
   }
 
   /* ── Type ─────────────────────────────────────────────────────────────── */
-  .readout {
-    @apply font-mono text-[0.7rem] uppercase tracking-[0.2em] text-haze-400;
-  }
-
   .chip {
-    @apply border border-white/[0.12] bg-white/[0.04] px-2.5 py-1 font-mono text-[0.68rem]
+    @apply border border-white/[0.12] bg-white/[0.04] px-2.5 py-1 font-mono text-xs
            uppercase tracking-[0.12em] text-haze-200;
   }
 
   .eyebrow {
     @apply inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase
-           tracking-[0.32em] text-neon-magenta;
+           tracking-[0.05em] text-neon-magenta min-[360px]:tracking-[0.14em] sm:tracking-[0.24em];
   }
 
   .eyebrow::before {
@@ -182,22 +183,13 @@
   --bracket: rgba(255, 46, 151, 0.6);
 }
 
-/* Status LED. */
-.led {
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background: var(--led-color, #3dff88);
-  box-shadow: 0 0 8px var(--led-color, #3dff88);
-}
-
 /* ── CRT overlay ───────────────────────────────────────────────────────────
-   One fixed, non-interactive layer over the entire page: scanlines, a slow
-   mains flicker, a drifting tracking band and a tube vignette.              */
+   One fixed, non-interactive layer behind the content, so text and photos stay
+   clean: scanlines, mains flicker, a drifting tracking band and a vignette.  */
 .crt {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: -1;
   pointer-events: none;
   overflow: hidden;
 }
@@ -310,30 +302,10 @@
   animation: gridRun 2.4s linear infinite;
 }
 
-/* ── Hero status readout ───────────────────────────────────────────────────
-   Pure CSS typewriter: the line clips itself open in character steps.       */
-.type-line {
-  clip-path: inset(0 100% 0 0);
-  white-space: nowrap;
-  animation: type 1.1s steps(36, end) forwards;
-  animation-delay: var(--type-delay, 0ms);
-}
-
 .caret::after {
   content: '_';
   @apply text-neon-phosphor;
   animation: blink 1.1s steps(1) infinite;
-}
-
-/* Scanline that sweeps a project card while it is hovered or focused. */
-.sweep-host .sweep-line {
-  opacity: 0;
-}
-
-.sweep-host:hover .sweep-line,
-.sweep-host:focus-visible .sweep-line {
-  opacity: 1;
-  animation: sweep 1.4s linear infinite;
 }
 
 /* ── Scroll reveal ────────────────────────────────────────────────────────
@@ -428,11 +400,6 @@
 
 /* These live here, not in tailwind.config.js: Tailwind drops any keyframes
    that no animate-* class uses, and the rules above use them directly.      */
-@keyframes type {
-  from { clip-path: inset(0 100% 0 0); }
-  to   { clip-path: inset(0 0 0 0); }
-}
-
 @keyframes blink {
   0%, 49%   { opacity: 1; }
   50%, 100% { opacity: 0; }
@@ -456,12 +423,6 @@
 @keyframes gridRun {
   from { background-position: 0 0; }
   to   { background-position: 0 60px; }
-}
-
-/* Card hover: a single scanline sweeps top to bottom. */
-@keyframes sweep {
-  from { transform: translateY(-100%); }
-  to   { transform: translateY(1000%); }
 }
 
 @keyframes drift {
@@ -492,11 +453,6 @@
   }
 
   /* The status line must still be readable with the typewriter switched off. */
-  .type-line {
-    clip-path: none;
-    animation: none;
-  }
-
   .crt::before {
     animation: none;
     opacity: 0.22;
@@ -519,8 +475,6 @@
   .grid-floor,
   .grid-overlay,
   .caret::after,
-  .sweep-host:hover .sweep-line,
-  .animate-marquee,
   .animate-pulse-ring,
   .animate-bounce {
     animation: none !important;

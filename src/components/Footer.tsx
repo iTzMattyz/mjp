@@ -12,7 +12,7 @@ const SOCIALS = [
   { href: 'mailto:mattia.prugnoli@gmail.com', label: 'Email', Icon: Mail },
 ];
 
-const NAV_IDS = ['skills', 'projects', 'ai', 'hardware', 'education', 'contact'] as const;
+const NAV_IDS = ['projects', 'ai', 'experience', 'hardware', 'education', 'contact'] as const;
 
 const Footer = () => {
   const { t, base } = useLang();
@@ -45,7 +45,7 @@ const Footer = () => {
                 <li key={id}>
                   <a
                     href={`${base}#${id}`}
-                    className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-haze-400 transition-colors hover:text-neon-cyan"
+                    className="font-mono text-xs uppercase tracking-[0.16em] text-haze-400 transition-colors hover:text-neon-cyan"
                   >
                     {t.nav[id]}
                   </a>
@@ -75,7 +75,7 @@ const Footer = () => {
 
         <PrivacyReadout />
 
-        <div className="mt-12 border-t border-white/10 pt-7 text-center font-mono text-[0.68rem] uppercase tracking-[0.12em] text-haze-400">
+        <div className="mt-12 border-t border-white/10 pt-7 text-center font-mono text-xs uppercase tracking-[0.12em] text-haze-400">
           {/* The year in the built page may be last year's by the time someone reads it. */}
           <p suppressHydrationWarning>
             &copy; {new Date().getFullYear()} Mattia Jorgen Prugnoli. {t.footer.rights}

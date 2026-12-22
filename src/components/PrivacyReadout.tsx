@@ -38,7 +38,7 @@ const PrivacyReadout = () => {
         <dl className="grid grid-cols-3 gap-4 sm:gap-8">
           {t.privacy.counters.map((label, i) => (
             <div key={label} className="flex flex-col-reverse justify-end gap-1.5">
-              <dt className="font-mono text-[0.68rem] leading-snug text-haze-300">{label}</dt>
+              <dt className="font-mono text-xs leading-snug text-haze-300">{label}</dt>
               <dd
                 className={`font-display text-4xl font-bold tabular-nums ${
                   counts?.[i] ? 'text-neon-amber' : 'text-neon-phosphor'

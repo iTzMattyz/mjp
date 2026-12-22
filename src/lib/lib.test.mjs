@@ -1,7 +1,7 @@
 // npm test (Node runs the .ts files directly, so there is no test dependency)
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { segment, toLab } from './segment.ts';
+import { fromShape, segment, toLab } from './segment.ts';
 import { COLS, ROWS, newGame, step } from './snake.ts';
 
 test('segment returns exactly the shape under the point', () => {
@@ -18,6 +18,15 @@ test('segment returns exactly the shape under the point', () => {
   });
   assert.equal(mask.area, 400 / 3600);
   assert.equal(mask.stability, 1);
+});
+
+test('a known shape is kept exactly, and reached from the point outward', () => {
+  const shape = Uint8Array.from([0, 1, 1, 1, 0, 1, 1, 0, 0, 0]);
+  const mask = fromShape(shape, 5, 1, 0);
+  mask.levels.forEach((level, i) => assert.equal(level <= mask.threshold, shape[i] === 1, `pixel ${i}`));
+  assert.equal(mask.levels[1], 0);
+  assert.ok(mask.levels[2] < mask.levels[3]);
+  assert.equal(mask.area, 0.5);
 });
 
 test('segment survives a prompt on every corner', () => {

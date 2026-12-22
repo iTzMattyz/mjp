@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { pathFor, useLang, type Lang } from '../i18n';
 
-const LINK_IDS = ['skills', 'projects', 'ai', 'hardware', 'education'] as const;
+const LINK_IDS = ['projects', 'ai', 'experience', 'hardware', 'education'] as const;
 const LANGS: Lang[] = ['it', 'en'];
 
 /** `section` keeps the visitor where they were when the other language loads. */
@@ -22,7 +22,7 @@ const LangToggle = ({ section, className = '' }: { section: string; className?: 
           href={pathFor(code, page) + (section && `#${section}`)}
           hrefLang={code}
           aria-current={lang === code ? 'true' : undefined}
-          className={`px-2.5 py-1 font-mono text-[0.7rem] font-bold uppercase tracking-[0.14em]
+          className={`px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-[0.14em]
                       transition-colors duration-200 ${
                         lang === code
                           ? 'bg-neon-magenta text-void-950'
@@ -86,7 +86,7 @@ const Navbar = () => {
           </span>
         </a>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {LINK_IDS.map((id) => (
             <a
               key={id}
@@ -119,7 +119,7 @@ const Navbar = () => {
           </a>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <LangToggle section={active} />
           <button
             type="button"
@@ -137,7 +137,7 @@ const Navbar = () => {
 
       <div
         id="mobile-menu"
-        className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-expo md:hidden ${
+        className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-expo lg:hidden ${
           isMenuOpen ? 'max-h-[70vh] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >

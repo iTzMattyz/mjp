@@ -29,7 +29,7 @@ export default {
           100: '#EDE9FA',
           200: '#C7C1E2',
           300: '#9990BE',
-          400: '#6E6693',
+          400: '#8A81B2',
         },
       },
       fontFamily: {
@@ -44,17 +44,12 @@ export default {
         expo: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
       keyframes: {
-        marquee: {
-          from: { transform: 'translateX(0)' },
-          to: { transform: 'translateX(-50%)' },
-        },
         pulseRing: {
           '0%': { opacity: '0.75', transform: 'scale(1)' },
           '70%, 100%': { opacity: '0', transform: 'scale(1.9)' },
         },
       },
       animation: {
-        marquee: 'marquee 40s linear infinite',
         'pulse-ring': 'pulseRing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite',
       },
     },

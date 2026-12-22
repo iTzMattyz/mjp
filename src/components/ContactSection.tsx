@@ -42,25 +42,16 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="relative scroll-mt-24 py-24 sm:py-32">
+    <section id="contact" className="relative scroll-mt-24 py-16 sm:py-24">
       <div className="section-shell">
         <SectionHeading
-          eyebrow={t.contact.eyebrow}
           title={t.contact.title}
           description={t.contact.description}
         />
 
-        <div className="panel bracket mt-16 overflow-hidden" data-reveal>
-          <div className="panel-bar">
-            <span>UPLINK · /dev/mjp0</span>
-            <span className="flex items-center gap-2">
-              <span className="led" aria-hidden="true" />
-              <span className="text-neon-phosphor">CARRIER DETECTED</span>
-            </span>
-          </div>
-
+        <div className="panel bracket mt-12 overflow-hidden" data-reveal>
           <div className="grid gap-0 lg:grid-cols-[0.85fr_1.15fr]">
-            <div className="border-b border-white/10 bg-white/[0.02] p-7 sm:p-9 lg:border-b-0 lg:border-r">
+            <div className="min-w-0 border-b border-white/10 bg-white/[0.02] p-7 sm:p-9 lg:border-b-0 lg:border-r">
               <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-haze-100">
                 {t.contact.directTitle}
               </h3>
@@ -80,7 +71,7 @@ const ContactSection = () => {
                       <Icon className="h-4 w-4" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block font-mono text-[0.6rem] uppercase tracking-[0.2em] text-haze-400">
+                      <span className="block font-mono text-xs uppercase tracking-[0.2em] text-haze-400">
                         {label}
                       </span>
                       <span className="block truncate font-mono text-sm text-haze-100 group-hover:text-neon-cyan">
@@ -91,7 +82,7 @@ const ContactSection = () => {
                 ))}
               </div>
 
-              <p className="mt-8 flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-haze-400">
+              <p className="mt-8 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-haze-400">
                 <MapPin className="h-3.5 w-3.5 text-neon-magenta" aria-hidden="true" />
                 {t.contact.location}
               </p>
@@ -101,7 +92,7 @@ const ContactSection = () => {
               <div>
                 <label
                   htmlFor="name"
-                  className="mb-2 block font-mono text-[0.68rem] uppercase tracking-[0.18em] text-haze-300"
+                  className="mb-2 block font-mono text-xs uppercase tracking-[0.18em] text-haze-300"
                 >
                   <span className="text-neon-cyan">&gt;</span> {t.contact.nameLabel}
                 </label>
@@ -121,7 +112,7 @@ const ContactSection = () => {
               <div>
                 <label
                   htmlFor="message"
-                  className="mb-2 block font-mono text-[0.68rem] uppercase tracking-[0.18em] text-haze-300"
+                  className="mb-2 block font-mono text-xs uppercase tracking-[0.18em] text-haze-300"
                 >
                   <span className="text-neon-cyan">&gt;</span> {t.contact.messageLabel}
                 </label>

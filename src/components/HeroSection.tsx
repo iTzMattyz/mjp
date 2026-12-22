@@ -1,21 +1,7 @@
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, Mail } from 'lucide-react';
+import VisionDemo from './VisionDemo';
 import { revealDelay } from '../hooks/useScrollReveal';
 import { useLang } from '../i18n';
-
-const STACK = [
-  'Python',
-  'C++',
-  'PyTorch',
-  'OpenCV',
-  'Java',
-  'Kotlin',
-  'TypeScript',
-  'React',
-  'Firebase',
-  'SQL',
-  'Segment Anything',
-  'Grad-CAM',
-];
 
 const SOCIALS = [
   { href: 'https://github.com/iTzMattyz', label: 'GitHub', Icon: Github },
@@ -26,6 +12,8 @@ const SOCIALS = [
   },
   { href: 'mailto:mattia.prugnoli@gmail.com', label: 'Email', Icon: Mail },
 ];
+
+const FACE = { x: 152, y: 165 };
 
 const HeroSection = () => {
   const { t } = useLang();
@@ -46,11 +34,12 @@ const HeroSection = () => {
             </p>
 
             <h1
-              className="mt-5 font-display text-[clamp(2.6rem,7.6vw,5.25rem)] font-bold uppercase leading-[0.94]"
+              className="mt-5 font-display text-[clamp(2.9rem,14.5vw,3.75rem)] font-bold
+                         uppercase leading-[0.94] lg:text-[clamp(2.6rem,7.6vw,5.25rem)]"
               data-reveal
               style={revealDelay(1)}
             >
-              <span className="block text-[0.44em] font-semibold tracking-[0.34em] text-haze-300">
+              <span className="block pl-[0.34em] text-[0.42em] font-semibold tracking-[0.34em] text-haze-300 lg:pl-0 lg:text-[0.44em]">
                 Mattia Jorgen
               </span>
               <span className="chrome-text glitch mt-1 block tracking-tight" data-text="Prugnoli">
@@ -63,22 +52,9 @@ const HeroSection = () => {
               data-reveal
               style={revealDelay(2)}
             >
-              {t.hero.role}
-              <span className="mx-2 text-neon-magenta">//</span>
-              <span className="text-neon-cyan">{t.hero.roleAccent}</span>
-            </p>
-
-            {/* Power-on self-test, in one line. He repairs PCs for a living —
-                the reference is his; it just should not outrank his name. */}
-            <p
-              // The line is nowrap, so it must fit 320px unaided: smaller and
-              // tighter below sm, full size once there is room.
-              className="type-line caret mx-auto mt-3 w-fit font-mono text-[0.58rem] uppercase
-                         tracking-[0.08em] text-neon-phosphor sm:text-[0.68rem]
-                         sm:tracking-[0.14em] lg:mx-0"
-              style={{ '--type-delay': '450ms' } as React.CSSProperties}
-            >
-              &gt; {t.hero.bootLine}
+              <span className="block sm:inline">{t.hero.role}</span>
+              <span className="mx-2 hidden text-neon-magenta sm:inline">//</span>
+              <span className="mt-1 block text-neon-cyan sm:mt-0 sm:inline">{t.hero.roleAccent}</span>
             </p>
 
             <p
@@ -90,7 +66,8 @@ const HeroSection = () => {
             </p>
 
             <div
-              className="mt-9 flex flex-wrap items-center justify-center gap-4 lg:justify-start"
+              className="mx-auto mt-9 flex max-w-xs flex-col gap-4 sm:max-w-none sm:flex-row sm:flex-wrap
+                         sm:items-center sm:justify-center lg:mx-0 lg:justify-start"
               data-reveal
               style={revealDelay(4)}
             >
@@ -106,7 +83,18 @@ const HeroSection = () => {
                 {t.hero.ctaSecondary}
               </a>
 
-              <div className="flex items-center gap-2">
+              <a
+                href={t.cv.file}
+                download
+                className="inline-flex items-center justify-center gap-2 border border-white/20 bg-white/[0.04] px-6 py-3
+                           font-mono text-sm font-bold uppercase tracking-[0.16em] text-haze-100 transition-colors
+                           duration-200 hover:border-neon-cyan/50 hover:text-neon-cyan"
+              >
+                <Download size={16} aria-hidden="true" />
+                {t.cv.label}
+              </a>
+
+              <div className="mt-1 flex items-center justify-center gap-3 sm:mt-0 sm:gap-2">
                 {SOCIALS.map(({ href, label, Icon }) => (
                   <a
                     key={label}
@@ -126,7 +114,7 @@ const HeroSection = () => {
             </div>
 
             <dl
-              className="mx-auto mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-7 lg:mx-0"
+              className="mx-auto mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-7 lg:mx-0"
               data-reveal
               style={revealDelay(5)}
             >
@@ -137,7 +125,7 @@ const HeroSection = () => {
                     <span className="block font-display text-3xl font-bold text-neon-cyan">
                       {stat.value}
                     </span>
-                    <span className="mt-1 block font-mono text-[0.62rem] uppercase leading-snug tracking-[0.06em] text-haze-400 sm:tracking-[0.14em]">
+                    <span className="mt-1 block text-sm leading-snug text-haze-300">
                       {stat.label}
                     </span>
                   </dd>
@@ -146,67 +134,28 @@ const HeroSection = () => {
             </dl>
           </div>
 
-          {/* Portrait: clean image, neon frame. No scanlines over the face. */}
-          <div className="relative mx-auto w-full max-w-sm lg:max-w-none" data-reveal style={revealDelay(2)}>
-            <div
-              className="absolute inset-8 bg-neon-magenta/25 blur-[70px]"
-              aria-hidden="true"
+          {/* The portrait is the demo: his thesis was on outlining things in photos. */}
+          <div
+            className="relative mx-auto w-full max-w-sm lg:mr-0 lg:max-w-[30rem]"
+            data-reveal
+            style={revealDelay(2)}
+          >
+            <div className="absolute inset-8 bg-neon-magenta/25 blur-[70px]" aria-hidden="true" />
+            <VisionDemo
+              src="/propic.jpg"
+              size={720}
+              alt={t.hero.portraitAlt}
+              hint={t.ai.demo.heroHint}
+              first={FACE}
+              shape="/person.png"
+              eager
             />
-
-            <div className="relative">
-              <div className="panel bracket bracket-magenta mx-auto w-64 p-2 sm:w-80 lg:w-full lg:max-w-[25rem]">
-                <div className="relative aspect-square overflow-hidden border border-neon-cyan/25">
-                  <img
-                    src="/propic.jpg"
-                    alt={t.hero.portraitAlt}
-                    width={720}
-                    height={720}
-                    fetchPriority="high"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-
-                <div className="mt-2 flex items-center justify-between gap-3 px-1 pb-1">
-                  <span className="readout">MJP-01</span>
-                  <span className="flex items-center gap-2 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-neon-phosphor">
-                    <span className="led" aria-hidden="true" />
-                    Online
-                  </span>
-                </div>
-              </div>
-
-              <div className="panel mx-auto mt-3 w-64 px-4 py-3 text-left sm:w-80 lg:w-full lg:max-w-[25rem]">
-                <p className="font-display text-sm font-semibold uppercase tracking-wide text-haze-100">
-                  {t.hero.badgeTitle}
-                </p>
-                <p className="mt-0.5 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-haze-400">
-                  {t.hero.badgeSub}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Tech marquee — duplicated once so the -50% translate loops seamlessly. */}
-        <div
-          className="relative mt-24 overflow-hidden border-y border-white/10 py-3
-                     [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]"
-          data-reveal
-          aria-hidden="true"
-        >
-          <div className="flex w-max animate-marquee items-center gap-3">
-            {[...STACK, ...STACK].map((tech, i) => (
-              <span key={`${tech}-${i}`} className="chip whitespace-nowrap">
-                {tech}
-              </span>
-            ))}
           </div>
         </div>
       </div>
 
       <a
-        href="#skills"
+        href="#projects"
         aria-label={t.hero.scrollAria}
         className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 text-haze-400
                    transition-colors hover:text-neon-cyan lg:block"

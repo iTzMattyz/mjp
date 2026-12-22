@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import SkillsSection from './components/SkillsSection';
+import ExperienceSection from './components/ExperienceSection';
 import ProjectsSection from './components/ProjectsSection';
 import AISection from './components/AISection';
 import HardwareSection from './components/HardwareSection';
@@ -45,9 +45,9 @@ function App() {
         ) : (
           <>
             <HeroSection />
-            <SkillsSection />
             <ProjectsSection />
             <AISection />
+            <ExperienceSection />
             <HardwareSection />
             <EducationSection />
             <ContactSection />
@@ -57,7 +57,7 @@ function App() {
 
       <Footer />
 
-      {/* Scanlines, flicker, tracking band and tube vignette over everything. */}
+      {/* Scanlines, flicker, tracking band and tube vignette, behind the content. */}
       <div className="crt" aria-hidden="true">
         <div className="crt-band" />
         <div className="crt-noise" />

@@ -23,6 +23,8 @@ export interface Mask {
   stability: number;
   /** Fraction of the image covered, 0..1. */
   area: number;
+  /** Pixels in the mask at each threshold. */
+  areas: Uint32Array;
 }
 
 const LEVELS = 120;
@@ -31,6 +33,35 @@ const LEVELS_PER_DELTA_E = 2;
 const STABILITY_OFFSET = 5;
 const MIN_AREA = 0.002;
 const MAX_AREA = 0.3;
+
+export const MIN_THRESHOLD = STABILITY_OFFSET;
+export const MAX_THRESHOLD = LEVELS - STABILITY_OFFSET - 1;
+
+/** Masks are nested, so IoU(inner, outer) is just inner area / outer area. */
+export const stabilityAt = (areas: Uint32Array, t: number) =>
+  areas[t - STABILITY_OFFSET] / areas[t + STABILITY_OFFSET];
+
+/** A shape known in advance, spreading from the point so it animates like the others. */
+export function fromShape(shape: Uint8Array, width: number, seedX: number, seedY: number): Mask {
+  const reach = (i: number) => Math.hypot((i % width) - seedX, Math.floor(i / width) - seedY);
+  const areas = new Uint32Array(LEVELS);
+  let furthest = 1;
+  shape.forEach((inside, i) => inside && (furthest = Math.max(furthest, reach(i))));
+
+  const levels = Uint8Array.from(shape, (inside, i) =>
+    inside ? Math.round((reach(i) / furthest) * MAX_THRESHOLD) : UNREACHED
+  );
+  levels.forEach((level) => level < LEVELS && areas[level]++);
+  areas.forEach((n, i) => (areas[i] = n + (i > 0 ? areas[i - 1] : 0)));
+
+  return {
+    levels,
+    threshold: MAX_THRESHOLD,
+    stability: 1,
+    area: areas[LEVELS - 1] / shape.length,
+    areas,
+  };
+}
 
 const linear = (v: number) => {
   const c = v / 255;
@@ -104,27 +135,30 @@ export function segment({ width, height, lab }: LabImage, seedX: number, seedY: 
     }
   }
 
-  // Masks are nested, so IoU(inner, outer) is just inner area / outer area.
   const areas = new Uint32Array(LEVELS);
   counts.forEach((n, i) => (areas[i] = n + (i > 0 ? areas[i - 1] : 0)));
 
-  const stabilityAt = (t: number) => areas[t - STABILITY_OFFSET] / areas[t + STABILITY_OFFSET];
-
   let threshold = STABILITY_OFFSET;
   let bestScore = 0;
-  for (let t = STABILITY_OFFSET; t < LEVELS - STABILITY_OFFSET; t++) {
+  for (let t = MIN_THRESHOLD; t <= MAX_THRESHOLD; t++) {
     const area = areas[t] / total;
     if (area > MAX_AREA) break;
     // Until something scores, keep the largest mask that has not leaked everywhere.
     if (bestScore === 0) threshold = t;
     if (area < MIN_AREA) continue;
     // Big masks are usually leaks, so they have to be more stable to win.
-    const score = stabilityAt(t) * (1 - area);
+    const score = stabilityAt(areas, t) * (1 - area);
     if (score > bestScore) {
       bestScore = score;
       threshold = t;
     }
   }
 
-  return { levels, threshold, stability: stabilityAt(threshold), area: areas[threshold] / total };
+  return {
+    levels,
+    threshold,
+    stability: stabilityAt(areas, threshold),
+    area: areas[threshold] / total,
+    areas,
+  };
 }
