@@ -12,7 +12,7 @@ export type Lang = 'it' | 'en';
  */
 const it = {
   meta: {
-    title: 'Mattia Jorgen Prugnoli — Ingegnere Informatico | AI & Computer Vision',
+    title: 'Mattia Jorgen Prugnoli, Ingegnere Informatico | AI & Computer Vision',
     description:
       'Ingegnere Informatico specializzato in Intelligenza Artificiale e Computer Vision. Sviluppo software, modelli di deep learning e progetti hardware.',
     skip: 'Vai al contenuto',
@@ -37,8 +37,8 @@ const it = {
     role: 'Ingegnere Informatico',
     roleAccent: 'AI & Computer Vision',
     blurb:
-      'Progetto e addestro modelli di deep learning per il riconoscimento visivo, sviluppo software end-to-end e porto la stessa cura fin dentro l’hardware: dalla riga di codice alla scheda madre.',
-    ctaPrimary: 'Lavoriamo insieme',
+      'Lavoro su Snap4City, una piattaforma open source per le smart city. Mi sono laureato a Siena con una tesi sulla segmentazione di immagini. Nel 2021 riparavo computer a Vienna.',
+    ctaPrimary: 'Scrivimi',
     ctaSecondary: 'Guarda i progetti',
     stats: [
       { value: '2025', label: 'laurea in Ingegneria Informatica, Siena' },
@@ -52,9 +52,9 @@ const it = {
   cv: { label: 'Scarica il CV', file: '/cv-mattia-jorgen-prugnoli-it.pdf' },
 
   experience: {
-    title: 'Dove ho imparato quello che so',
+    title: 'Esperienza',
     description:
-      'Punta uno strumento, o toccalo, per vedere in quali di questi posti l’ho usato davvero.',
+      'Punta uno strumento, o toccalo, per vedere dove l’ho usato.',
     offDuty: 'Fuori dal lavoro: giochi da tavolo, stampa 3D, miniature da dipingere e videogiochi.',
     places: {
       snap4: {
@@ -85,9 +85,9 @@ const it = {
   },
 
   projects: {
-    title: 'Codice che potete leggere, non solo promesse',
+    title: 'I miei progetti',
     description:
-      'Ogni progetto è pubblico su GitHub: dal portfolio 3D che si naviga in barca ai giochi multiplayer, fino agli strumenti per chi programma.',
+      'Il codice è tutto su GitHub, e quattro di questi li puoi provare dal browser.',
     allRepos: 'Tutti i repository su GitHub',
     play: 'Provalo',
     code: 'Leggi il codice',
@@ -95,13 +95,13 @@ const it = {
       boat: {
         title: 'Rotta sul portfolio',
         description:
-          'Portfolio giocabile in Three.js: si prende il timone di una barca, si naviga il mare aperto e ogni isola raggiunta racconta una tappa del mio percorso. Scena 3D, controlli e navigazione scritti da zero.',
+          'Un portfolio in Three.js in cui guidi una barca. Ci sono cinque isole da trovare, e ognuna racconta qualcosa di me. Scena 3D, controlli e navigazione scritti da zero.',
         type: 'Portfolio 3D giocabile',
       },
       snake: {
         title: 'Il serpente che gioca da solo',
         description:
-          'Snake in cui il pilota è un autopilota: l’algoritmo sceglie la rotta verso la mela evitando di chiudersi addosso. Velocità regolabile, commenti a schermo e tipografia retrowave. La partita qui sopra è vera, in diretta.',
+          'Uno Snake che si gioca da solo: l’algoritmo cerca la strada per la mela e prova a non restare chiuso. Puoi cambiare la velocità. La partita qui sopra è in diretta.',
         type: 'Game con autopilota',
       },
       piazza: {
@@ -126,9 +126,9 @@ const it = {
   },
 
   ai: {
-    title: 'Insegno alle macchine a vedere',
+    title: 'Computer vision',
     description:
-      'Il cuore del mio percorso: portare modelli di visione artificiale dal paper al caso d’uso reale, misurando i risultati invece di dichiararli.',
+      'È il campo in cui mi sono specializzato.',
     demo: {
       hint: 'Passa sulla foto, o toccala, per isolare un oggetto. Poi allarga o stringi la maschera.',
       heroHint: 'Passa sulla foto, o toccala: contorna quello che c’è sotto il punto.',
@@ -144,33 +144,33 @@ const it = {
   },
 
   hardware: {
-    title: 'So anche cosa succede sotto il dissipatore',
+    title: 'Riparo e assemblo computer',
     description:
-      'Ho lavorato in un centro specializzato in riparazione hardware: assemblaggio, diagnosi dei guasti e interventi sui componenti. Una prospettiva che cambia il modo in cui scrivo software.',
+      'Ho lavorato in un centro di riparazione hardware: assemblaggio, diagnosi dei guasti e interventi sui componenti.',
     services: {
       build: {
         title: 'Assemblaggio PC',
-        text: 'Selezione dei componenti e build su misura in base a budget e carico di lavoro.',
+        text: 'Scelgo i pezzi e monto il PC in base al budget e a cosa ti serve.',
       },
       repair: {
         title: 'Riparazioni',
-        text: 'Interventi su computer, laptop e dispositivi elettronici, fino al livello dei componenti.',
+        text: 'Computer, portatili e altri dispositivi elettronici, anche sui singoli componenti.',
       },
       diag: {
         title: 'Diagnostica',
-        text: 'Individuazione della causa reale dei guasti, hardware e software, senza sostituzioni al buio.',
+        text: 'Cerco la causa del guasto, hardware o software, prima di cambiare pezzi.',
       },
       maint: {
         title: 'Manutenzione',
-        text: 'Pulizia, aggiornamenti e manutenzione periodica per tenere i sistemi in salute.',
+        text: 'Pulizia, aggiornamenti e controlli periodici.',
       },
     },
   },
 
   education: {
-    title: 'Nove anni di percorso tecnico, senza scorciatoie',
+    title: 'Dove ho studiato',
     description:
-      'Dal diploma in informatica alla laurea in ingegneria: una base costruita un livello alla volta.',
+      'Prima l’istituto tecnico, poi Ingegneria, sempre a Siena.',
     command: 'cat formazione.log',
     linkLabel: 'Scopri il corso di studi',
     entries: {
@@ -178,25 +178,25 @@ const it = {
         title: 'Ingegneria Informatica e dell’Informazione',
         place: 'Università di Siena',
         period: '2021 – 2025',
-        text: 'Laurea in Ingegneria Informatica e dell’Informazione, con specializzazione in algoritmi di Intelligenza Artificiale e sviluppo software. Tesi sulla segmentazione di immagini con Segment Anything.',
+        text: 'Laurea con specializzazione in algoritmi di Intelligenza Artificiale e sviluppo software. Tesi sulla segmentazione di immagini con Segment Anything.',
         tags: ['Machine Learning', 'Algoritmi', 'Data Science', 'Sviluppo Software', 'Reti'],
       },
       sarrocchi: {
-        title: 'Istituto Tecnico — Informatica e Telecomunicazioni',
+        title: 'Istituto Tecnico, Informatica e Telecomunicazioni',
         place: '“Tito Sarrocchi”, Siena',
         period: '2016 – 2021',
-        text: 'Diploma a indirizzo Informatica e Telecomunicazioni: programmazione, gestione di reti e sistemi operativi, con un percorso pratico orientato al mondo tecnologico.',
+        text: 'Diploma in Informatica e Telecomunicazioni: programmazione, reti e sistemi operativi.',
         tags: ['Java', 'C++', 'HTML/CSS', 'JavaScript', 'Database', 'Reti'],
       },
     },
   },
 
   contact: {
-    title: 'Parliamo del vostro prossimo progetto',
+    title: 'Scrivimi due righe',
     description:
-      'Che si tratti di un modello di computer vision, di un’applicazione da costruire o di una collaborazione: scrivetemi, rispondo sempre.',
-    directTitle: 'Canale diretto',
-    directBlurb: 'Preferite un altro canale? Questi arrivano dritti a me.',
+      'Per un lavoro, un progetto o anche solo una domanda. Rispondo sempre.',
+    directTitle: 'Altri contatti',
+    directBlurb: 'Se preferisci, mi trovi anche qui.',
     location: 'Siena, Italia · disponibile da remoto',
     nameLabel: 'Nome e cognome',
     namePlaceholder: 'Mario Rossi',
@@ -224,7 +224,7 @@ const it = {
 
 const en: typeof it = {
   meta: {
-    title: 'Mattia Jorgen Prugnoli — Computer Engineer | AI & Computer Vision',
+    title: 'Mattia Jorgen Prugnoli, Computer Engineer | AI & Computer Vision',
     description:
       'Computer Engineer specialised in Artificial Intelligence and Computer Vision. Software development, deep learning models and hardware projects.',
     skip: 'Skip to content',
@@ -249,8 +249,8 @@ const en: typeof it = {
     role: 'Computer Engineer',
     roleAccent: 'AI & Computer Vision',
     blurb:
-      'I design and train deep learning models for visual recognition, build software end to end, and carry the same care all the way down into the hardware: from the line of code to the motherboard.',
-    ctaPrimary: 'Let’s work together',
+      'I work on Snap4City, an open-source smart city platform. I graduated in Siena with a thesis on image segmentation. In 2021 I was repairing computers in Vienna.',
+    ctaPrimary: 'Write to me',
     ctaSecondary: 'See the projects',
     stats: [
       { value: '2025', label: 'BSc in Computer Engineering, Siena' },
@@ -264,8 +264,8 @@ const en: typeof it = {
   cv: { label: 'CV in Italian', file: '/cv-mattia-jorgen-prugnoli-it.pdf' },
 
   experience: {
-    title: 'Where I learned what I know',
-    description: 'Point at a tool, or tap it, to see which of these places I really used it in.',
+    title: 'Experience',
+    description: 'Point at a tool, or tap it, to see where I used it.',
     offDuty: 'Off duty: board games, 3D printing, painting miniatures and video games.',
     places: {
       snap4: {
@@ -296,9 +296,9 @@ const en: typeof it = {
   },
 
   projects: {
-    title: 'Code you can read, not just claims',
+    title: 'My projects',
     description:
-      'Every project is public on GitHub: from a 3D portfolio you sail through to multiplayer games and tools for developers.',
+      'All the code is on GitHub, and you can try four of these in your browser.',
     allRepos: 'All repositories on GitHub',
     play: 'Try it',
     code: 'Read the code',
@@ -306,13 +306,13 @@ const en: typeof it = {
       boat: {
         title: 'Sail the portfolio',
         description:
-          'A playable Three.js portfolio: take the helm of a boat, sail the open sea, and every island you reach tells a milestone of my path. 3D scene, controls and navigation written from scratch.',
+          'A Three.js portfolio where you steer a boat. There are five islands to find, and each one tells you something about me. 3D scene, controls and navigation written from scratch.',
         type: 'Playable 3D portfolio',
       },
       snake: {
         title: 'The snake that plays itself',
         description:
-          'Snake with an autopilot at the wheel: the algorithm picks its route to the apple while avoiding boxing itself in. Adjustable speed, on-screen commentary and retrowave type. The game above is real, and live.',
+          'A Snake that plays itself: the algorithm looks for a way to the apple and tries not to get stuck. You can change the speed. The game above is running live.',
         type: 'Autopiloted game',
       },
       piazza: {
@@ -337,9 +337,9 @@ const en: typeof it = {
   },
 
   ai: {
-    title: 'I teach machines to see',
+    title: 'Computer vision',
     description:
-      'The centre of my work: taking computer vision models from the paper to the real use case, measuring results instead of asserting them.',
+      'This is the field I specialised in.',
     demo: {
       hint: 'Move over the photo, or tap it, to pick out an object. Then loosen or tighten the mask.',
       heroHint: 'Move over the photo, or tap it: it outlines whatever is under the point.',
@@ -355,33 +355,33 @@ const en: typeof it = {
   },
 
   hardware: {
-    title: 'I also know what happens under the heatsink',
+    title: 'I repair and build computers',
     description:
-      'I worked at a specialised hardware repair centre: assembly, fault diagnosis and component-level work. A perspective that changes how I write software.',
+      'I worked at a hardware repair centre: assembly, fault diagnosis and component-level work.',
     services: {
       build: {
         title: 'PC building',
-        text: 'Component selection and custom builds matched to budget and workload.',
+        text: 'I pick the parts and build the PC around your budget and what you need it for.',
       },
       repair: {
         title: 'Repairs',
-        text: 'Work on computers, laptops and electronic devices, down to component level.',
+        text: 'Computers, laptops and other electronics, including single components.',
       },
       diag: {
         title: 'Diagnostics',
-        text: 'Finding the real cause of a fault, hardware or software, without blind part swaps.',
+        text: 'I look for the cause of the fault, hardware or software, before replacing parts.',
       },
       maint: {
         title: 'Maintenance',
-        text: 'Cleaning, upgrades and periodic servicing to keep systems healthy.',
+        text: 'Cleaning, upgrades and regular checks.',
       },
     },
   },
 
   education: {
-    title: 'Nine years of technical training, no shortcuts',
+    title: 'Where I studied',
     description:
-      'From a technical diploma in IT to an engineering degree: a foundation built one level at a time.',
+      'Technical school first, then engineering, both in Siena.',
     command: 'cat education.log',
     linkLabel: 'See the programme',
     entries: {
@@ -389,7 +389,7 @@ const en: typeof it = {
         title: 'Computer and Information Engineering',
         place: 'University of Siena',
         period: '2021 – 2025',
-        text: 'Bachelor degree in Computer and Information Engineering, specialising in Artificial Intelligence algorithms and software development. Thesis on image segmentation with Segment Anything.',
+        text: 'Bachelor’s degree, specialising in Artificial Intelligence algorithms and software development. Thesis on image segmentation with Segment Anything.',
         tags: [
           'Machine Learning',
           'Algorithms',
@@ -399,21 +399,21 @@ const en: typeof it = {
         ],
       },
       sarrocchi: {
-        title: 'Technical Institute — IT & Telecommunications',
+        title: 'Technical Institute, IT & Telecommunications',
         place: '“Tito Sarrocchi”, Siena',
         period: '2016 – 2021',
-        text: 'Diploma in IT and Telecommunications: programming, network and operating-system administration, on a hands-on technical track.',
+        text: 'Diploma in IT and Telecommunications: programming, networks and operating systems.',
         tags: ['Java', 'C++', 'HTML/CSS', 'JavaScript', 'Databases', 'Networking'],
       },
     },
   },
 
   contact: {
-    title: 'Let’s talk about your next project',
+    title: 'Drop me a line',
     description:
-      'Whether it is a computer vision model, an application to build or a collaboration: write to me, I always reply.',
-    directTitle: 'Direct channel',
-    directBlurb: 'Rather use another channel? These reach me directly.',
+      'About a job, a project or just a question. I always reply.',
+    directTitle: 'Other contacts',
+    directBlurb: 'You can also find me here.',
     location: 'Siena, Italy · available remotely',
     nameLabel: 'Full name',
     namePlaceholder: 'Jane Doe',
